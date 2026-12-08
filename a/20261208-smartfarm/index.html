@@ -225,6 +225,7 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
     <p><b>제호</b> 대천투데이 · <b>등록번호</b> 충남,아00703 · <b>등록일</b> 2026년 11월 25일 · <b>발행일</b> 2026년 12월 5일</p>
     <p><b>발행인·편집인</b> 임성민 · <b>청소년보호책임자</b> 임성민 · <a href="#/policy" style="text-decoration:underline">청소년보호정책</a></p>
     <p><b>발행소</b> 충청남도 보령시 고잠2길 4-9 (신흑동)</p>
+    <p id="visits" style="margin-top:10px;display:none">오늘 방문 <b id="v-today">–</b> · 전체 방문 <b id="v-total">–</b></p>
   </div>
 </div></footer>
 <script src="data/articles.js"></script>
@@ -337,6 +338,15 @@ function paintWx(){const el=document.querySelector(".wxslot");if(!el||!WX)return
   <small>${t.src} · ${w.updated.slice(11,16)} ${t.at}</small></section>`}
 fetch("data/weather.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{WX=j;paintWx()}).catch(()=>{});
 new MutationObserver(()=>{const el=document.querySelector(".wxslot");if(el&&!el.firstChild&&WX)paintWx()}).observe(document.getElementById("app"),{childList:true});
+
+// 방문자 수 (브라우저당 하루 1회 집계) — Supabase 공개용 키(읽기·집계 함수만 허용)
+(async()=>{try{
+  const day=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);let seen=null;try{seen=localStorage.getItem("dt-visit")}catch(e){}
+  const K="sb_publishable_iiNpsp2Q42EotzrtGimKkA_FCx1JS1Y";
+  const r=await fetch("https://ysschpytcefrsthbbuvg.supabase.co/rest/v1/rpc/visit",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({inc:seen!==day})});
+  if(!r.ok)return;const j=await r.json();try{localStorage.setItem("dt-visit",day)}catch(e){}
+  document.getElementById("v-today").textContent=Number(j.today).toLocaleString();document.getElementById("v-total").textContent=Number(j.total).toLocaleString();document.getElementById("visits").style.display="";
+}catch(e){}})();
 </script>
 </body>
 </html>
