@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대천투데이 | 보령의 오늘을 전합니다</title>
+<meta name="description" content="충남 보령 지역 인터넷신문 대천투데이 — 보령시·대천해수욕장·읍면동 소식">
+<meta property="og:site_name" content="대천투데이">
+<meta property="og:title" content="대천투데이 | 보령의 오늘을 전합니다">
+<meta property="og:type" content="website">
+<style>
+:root{--ink:#111;--sub:#555;--line:#e3e3e3;--brand:#0b4f8a;--accent:#d9480f;--bg:#fff;--soft:#f5f7fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.topbar{font-size:13px;color:var(--sub);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;justify-content:space-between;padding:6px 18px}
+header.mast{padding:22px 0 14px;text-align:center;border-bottom:3px double var(--ink)}
+.logo{font-family:"Nanum Myeongjo","Batang",serif;font-size:46px;font-weight:800;letter-spacing:-1px;color:var(--brand)}
+.logo span{color:var(--accent)}
+.tag{font-size:14px;color:var(--sub);margin-top:2px}
+nav.sec{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}
+nav.sec .wrap{display:flex;gap:4px;overflow-x:auto}
+nav.sec a{padding:11px 14px;font-weight:700;white-space:nowrap;font-size:15px}
+nav.sec a.on,nav.sec a:hover{color:var(--brand);box-shadow:inset 0 -3px 0 var(--brand)}
+.widgets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.w{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px}
+.w b{display:block;font-size:12px;color:var(--sub);font-weight:600}
+.w .v{font-size:20px;font-weight:800}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:28px;margin:8px 0 40px}
+.lead h2{font-size:30px;line-height:1.3;margin:6px 0 8px}
+.lead p{color:var(--sub);margin:0}
+.kicker{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--brand);padding:2px 8px;border-radius:3px}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:14px 0;border-bottom:1px solid var(--line)}
+.list h3{margin:4px 0;font-size:18px;line-height:1.4}
+.list .meta,.meta{font-size:13px;color:var(--sub)}
+aside h4{margin:0 0 6px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.rank{counter-reset:r;list-style:none;padding:0;margin:0 0 24px}
+.rank li{counter-increment:r;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rank li::before{content:counter(r);color:var(--accent);font-weight:800;margin-right:8px}
+.adbox{border:1px dashed #bbb;color:#888;text-align:center;padding:26px 10px;font-size:13px;border-radius:6px;margin-bottom:20px}
+article.full{max-width:760px;margin:24px auto 48px}
+article.full h1{font-size:32px;line-height:1.3;margin:8px 0}
+article.full h2.sub{font-size:18px;color:var(--sub);font-weight:600;margin:0 0 14px;padding-left:10px;border-left:4px solid var(--brand)}
+article.full .body p{font-size:18px;margin:0 0 18px}
+.src{font-size:13px;color:var(--sub);background:var(--soft);padding:10px 12px;border-radius:6px}
+.share{display:flex;gap:8px;margin:18px 0}
+.share button{border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:6px;cursor:pointer;font-size:14px}
+footer{background:#222;color:#ccc;font-size:13px;padding:24px 0 40px}
+footer b{color:#fff}
+footer p{margin:4px 0}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.widgets{grid-template-columns:repeat(2,1fr)}.logo{font-size:36px}.lead h2{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span id="today"></span><span>보령의 오늘을 전합니다</span></div></div>
+<header class="mast"><a href="#/"><div class="logo">대천<span>투데이</span></div></a><div class="tag">충남 보령 지역 인터넷신문</div></header>
+<nav class="sec"><div class="wrap" id="nav"></div></nav>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap">
+<p><b>대천투데이</b> · 인터넷신문 등록번호 충남,아00703 · 등록일 2026년 11월 25일 · 발행일 2026년 12월 5일</p>
+<p>발행인·편집인 임성민 · 청소년보호책임자 임성민</p>
+<p>발행소 (33488) 충청남도 보령시 고잠2길 4-9 (신흑동) · 전화 010-2802-0985 · 제보 admin@daecheon.co.kr</p>
+<p>대천투데이의 모든 콘텐츠는 저작권법의 보호를 받습니다. 무단 전재·재배포를 금합니다.</p>
+<p style="margin-top:10px;color:#999">날씨·바다·대기 정보: Open-Meteo (CC BY 4.0) 제공 데이터</p>
+</div></footer>
+<script src="data/articles.js"></script>
+<script>
+const SECTIONS=["전체","보령","충남","생활","농어업","관광","의회","오피니언"];
+const A=(window.ARTICLES||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=d=>{const [y,m,dd]=d.split("-");return `${y}.${m}.${dd}`};
+$("#today").textContent=new Date().toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+
+function nav(cur){$("#nav").innerHTML=SECTIONS.map(s=>`<a href="#/s/${encodeURIComponent(s)}" class="${s===cur?'on':''}">${s}</a>`).join("")}
+function item(a){return `<li><a href="#/a/${a.id}"><span class="meta">${esc(a.section)} · ${fmt(a.date)}</span><h3>${esc(a.title)}</h3><div class="meta">${esc(a.subtitle||"")}</div></a></li>`}
+function aside(){return `<aside><div class="adbox">광고 문의<br>admin@daecheon.co.kr</div><h4>많이 본 기사</h4><ol class="rank">${A.slice(0,5).map(a=>`<li><a href="#/a/${a.id}">${esc(a.title)}</a></li>`).join("")}</ol><div class="adbox">배너 광고 영역 (300×250)</div></aside>`}
+function widgets(){return `<div class="widgets"><div class="w"><b>보령 날씨</b><span class="v" id="w-t">–</span> <span id="w-d"></span></div><div class="w"><b>대천 앞바다 물결</b><span class="v" id="w-wave">–</span></div><div class="w"><b>미세먼지 PM10 / 초미세 PM2.5</b><span class="v" id="w-pm">–</span></div><div class="w"><b>내일 보령</b><span class="v" id="w-tm">–</span></div></div>`}
+
+function home(sec){
+  nav(sec||"전체");
+  const L=sec&&sec!=="전체"?A.filter(a=>a.section===sec):A;
+  if(!L.length){$("#app").innerHTML=widgets()+`<div class="grid"><div><p class="meta" style="padding:30px 0">이 분야 기사를 준비하고 있습니다.</p></div>${aside()}</div>`;loadWeather();return}
+  const [top,...rest]=L;
+  $("#app").innerHTML=widgets()+`<div class="grid"><div><a class="lead" href="#/a/${top.id}"><span class="kicker">${esc(top.section)}</span><h2>${esc(top.title)}</h2><p>${esc(top.subtitle||"")}</p></a><ul class="list">${rest.map(item).join("")}</ul></div>${aside()}</div>`;
+  loadWeather();
+}
+function view(id){
+  const a=A.find(x=>x.id===id); if(!a){home();return}
+  nav(a.section); document.title=a.title+" | 대천투데이";
+  $("#app").innerHTML=`<article class="full"><span class="kicker">${esc(a.section)}</span><h1>${esc(a.title)}</h1>${a.subtitle?`<h2 class="sub">${esc(a.subtitle)}</h2>`:""}<div class="meta">${esc(a.byline)} · 입력 ${fmt(a.date)}</div><div class="share"><button onclick="share()">공유하기</button><button onclick="copyLink()">링크 복사</button></div><div class="body">${a.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>${a.source?`<div class="src">자료: ${esc(a.source)}</div>`:""}<div class="share"><button onclick="share()">공유하기</button><button onclick="copyLink()">링크 복사</button></div><h4 style="margin-top:30px">다른 기사</h4><ul class="list">${A.filter(x=>x.id!==a.id).slice(0,4).map(item).join("")}</ul></article>`;
+  window.scrollTo(0,0);
+}
+function share(){const d={title:document.title,url:location.href};if(navigator.share)navigator.share(d).catch(()=>{});else copyLink()}
+function copyLink(){navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>alert("링크를 복사했습니다"))}
+function route(){const h=location.hash.slice(1)||"/";const p=h.split("/");document.title="대천투데이 | 보령의 오늘을 전합니다";if(p[1]==="a")view(p[2]);else if(p[1]==="s")home(decodeURIComponent(p[2]));else home()}
+window.addEventListener("hashchange",route);route();
+
+// 무료 공공 데이터 (키 불필요): Open-Meteo 날씨·해양·대기질 — 보령 대천 좌표
+const LAT=36.33,LON=126.59;
+const WC={0:"맑음",1:"대체로 맑음",2:"구름 조금",3:"흐림",45:"안개",48:"안개",51:"이슬비",53:"이슬비",55:"이슬비",61:"비",63:"비",65:"강한 비",71:"눈",73:"눈",75:"많은 눈",80:"소나기",81:"소나기",82:"강한 소나기",95:"뇌우"};
+let wx=null;
+async function loadWeather(){
+  const set=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};
+  try{ if(!wx){
+    const [w,m,q]=await Promise.all([
+      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=Asia%2FSeoul&forecast_days=2`).then(r=>r.json()),
+      fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=36.30&longitude=126.50&current=wave_height&timezone=Asia%2FSeoul`).then(r=>r.json()).catch(()=>null),
+      fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${LAT}&longitude=${LON}&current=pm10,pm2_5&timezone=Asia%2FSeoul`).then(r=>r.json()).catch(()=>null)]);
+    wx={w,m,q}}
+    const {w,m,q}=wx;
+    set("w-t",Math.round(w.current.temperature_2m)+"°C"); set("w-d",WC[w.current.weather_code]||"");
+    set("w-tm",`${Math.round(w.daily.temperature_2m_min[1])}° / ${Math.round(w.daily.temperature_2m_max[1])}° ${WC[w.daily.weather_code[1]]||""}`);
+    if(m&&m.current) set("w-wave",m.current.wave_height.toFixed(1)+" m");
+    if(q&&q.current) set("w-pm",`${Math.round(q.current.pm10)} / ${Math.round(q.current.pm2_5)}`);
+  }catch(e){}
+}
+</script>
+</body>
+</html>
