@@ -207,7 +207,7 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
 <body>
 <div class="util"><div class="wrap"><div id="today"></div><div class="r"><span><b id="u-t">–</b></span><select id="langSel" class="theme" onchange="setLang(this.value)" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="vi">Tiếng Việt</option></select><a href="mailto:admin@daecheon.co.kr" id="t-tip">제보하기</a><a href="mailto:admin@daecheon.co.kr?subject=광고문의" id="t-adq">광고문의</a><button class="theme" id="themeBtn" onclick="toggleTheme()">☀ 밝은 화면</button></div></div></div>
 <header class="mast wrap">
-  <div class="edition"><span id="t-regional">충남 보령 지역 인터넷신문</span><span id="t-reg">등록번호 충남,아00703</span></div>
+  <div class="edition"><span id="t-regional">충남 보령 지역 인터넷신문</span><span id="t-reg"></span></div>
   <a href="#/"><div class="logo" id="t-logo">대천<i>투데이</i></div></a>
   <div class="motto" id="t-motto">보령의 오늘을 전합니다</div>
   <div class="double"></div>
@@ -243,7 +243,7 @@ function setLang(l){LANG=l;try{localStorage.setItem("dt-lang",l)}catch(e){}apply
 function applyLang(){
   const u=U(); document.documentElement.lang=LANG;
   $("#today").textContent=new Date().toLocaleDateString(u.locale,{year:"numeric",month:"long",day:"numeric",weekday:"long"});
-  $("#t-tip").textContent=u.tip;$("#t-adq").textContent=u.adq;$("#t-regional").textContent=u.regional;$("#t-reg").textContent=u.reg;$("#t-ticker").textContent=u.ticker;$("#t-motto").textContent=u.motto;
+  $("#t-tip").textContent=u.tip;$("#t-adq").textContent=u.adq;$("#t-regional").textContent=u.regional;$("#t-ticker").textContent=u.ticker;$("#t-motto").textContent=u.motto;
   $("#t-logo").innerHTML=LANG==="ja"?"大川<i>トゥデイ</i>":(LANG==="ko"?"대천<i>투데이</i>":"Daecheon<i> Today</i>");
   $("#t-logo").style.fontSize=(LANG==="en"||LANG==="vi")?"":"";
   $("#langSel").value=LANG; $("#tick").innerHTML=A.map(a=>`<a href="#/a/${a.id}">${esc(T(a).title)}</a>`).join(""); paintBtn();
