@@ -1,0 +1,20 @@
+name: 날씨 갱신
+on:
+  schedule:
+    - cron: "50 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/weather.py
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+      - run: |
+          git config user.name "daecheon-today-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/weather.json
+          git diff --cached --quiet || (git commit -m "날씨 갱신" && git pull --rebase && git push)

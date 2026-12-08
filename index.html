@@ -100,6 +100,13 @@ nav.sec a.on::after{content:"";position:absolute;left:16px;right:16px;bottom:0;h
 .stack p{font-size:14px;color:var(--ink2);margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .thumb{float:right;width:96px;height:72px;object-fit:cover;margin:4px 0 6px 12px}
 
+.wxc{background:linear-gradient(160deg,#5ec5e6,#2f9fd0 60%,#1f7fb8);color:#fff;padding:18px 20px;border-radius:4px;margin-bottom:22px}
+.wxc h4{margin:0;font-family:var(--serif);font-size:18px}
+.wxc .now{display:flex;align-items:baseline;gap:10px;margin:6px 0 10px}
+.wxc .now strong{font-family:var(--serif);font-size:44px;line-height:1}
+.wxc dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:0;font-size:13px}
+.wxc dt{opacity:.8;font-size:11.5px}.wxc dd{margin:0;font-weight:700;font-size:15px}
+.wxc small{display:block;margin-top:10px;opacity:.75;font-size:11px}
 .side h5{font-family:var(--serif);font-size:16px;margin:22px 0 4px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
 .rank{list-style:none;margin:0;padding:0;counter-reset:r}
 .rank li{counter-increment:r;display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14.5px;line-height:1.45}
@@ -256,7 +263,7 @@ function visual(a,big){
   if(a.image) return `<img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy">`;
   return `<div class="typo">${scene(a.section)}<div class="cap"><div class="sec">${esc(secName(a.section))}</div>${big?`<div class="big">${esc(LANG==="ko"?(a.section==="보령"?"보령의 오늘":a.section==="오피니언"?"발행인 칼럼":a.section+" 소식"):U().name)}</div>`:""}</div></div>`;
 }
-function side(){const u=U();return `<div class="side"><h5 style="margin-top:0">${u.popular}</h5><ol class="rank">${A.slice(0,5).map(a=>`<li><a href="a/${a.id}/"><span class="hl">${esc(T(a).title)}</span></a></li>`).join("")}</ol></div>`}
+function side(){const u=U();return `<div class="side"><div class="wxslot"></div><h5 style="margin-top:0">${u.popular}</h5><ol class="rank">${A.slice(0,5).map(a=>`<li><a href="a/${a.id}/"><span class="hl">${esc(T(a).title)}</span></a></li>`).join("")}</ol></div>`}
 function eventsBlock(){
   const E=window.EVENTS||[]; if(!E.length) return ""; const u=U(); const tr=(window.EVENTS_TR||{})[LANG];
   const todayISO=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
@@ -308,6 +315,22 @@ window.addEventListener("hashchange",route); applyLang(); route();
 
 
 
+
+// 대천해수욕장 날씨 — data/weather.json (GitHub Actions가 1시간마다 기상청·에어코리아에서 받아옴)
+let WX=null;
+const WXT={ko:{t:"대천해수욕장 지금",h:"습도",w:"바람",p:"미세먼지",p2:"초미세먼지",src:"기상청·한국환경공단",at:"기준",dir:["북","북동","동","남동","남","남서","서","북서"],pty:["","비","비/눈","눈","","빗방울","빗방울/눈날림","눈날림"],lv:["좋음","보통","나쁨","매우나쁨"]},
+ en:{t:"Daecheon Beach now",h:"Humidity",w:"Wind",p:"PM10",p2:"PM2.5",src:"KMA · Korea Environment Corp.",at:"as of",dir:["N","NE","E","SE","S","SW","W","NW"],pty:["","Rain","Rain/Snow","Snow","","Drizzle","Sleet","Flurries"],lv:["Good","Moderate","Bad","Very bad"]},
+ ja:{t:"大川海水浴場の今",h:"湿度",w:"風",p:"PM10",p2:"PM2.5",src:"気象庁・韓国環境公団",at:"現在",dir:["北","北東","東","南東","南","南西","西","北西"],pty:["","雨","雨/雪","雪","","小雨","みぞれ","小雪"],lv:["良い","普通","悪い","非常に悪い"]},
+ vi:{t:"Bãi biển Daecheon lúc này",h:"Độ ẩm",w:"Gió",p:"PM10",p2:"PM2.5",src:"KMA · Korea Environment Corp.",at:"lúc",dir:["Bắc","Đông Bắc","Đông","Đông Nam","Nam","Tây Nam","Tây","Tây Bắc"],pty:["","Mưa","Mưa/Tuyết","Tuyết","","Mưa nhỏ","Mưa tuyết","Tuyết nhẹ"],lv:["Tốt","Trung bình","Kém","Rất kém"]}};
+function paintWx(){const el=document.querySelector(".wxslot");if(!el||!WX)return;const w=WX,t=WXT[LANG]||WXT.ko;
+  if(Date.now()-new Date(w.updated).getTime()>6*3600e3){el.innerHTML="";return}
+  const lv=(v,a,b,c)=>v==null?"–":v+" "+t.lv[v<=a?0:v<=b?1:v<=c?2:3];
+  el.innerHTML=`<section class="wxc"><h4>${t.t}</h4><div class="now"><strong>${w.temp!=null?Math.round(w.temp)+"°":"–"}</strong><span>${t.pty[w.pty||0]||""}</span></div>
+  <dl><div><dt>${t.w}</dt><dd>${w.wind!=null?t.dir[Math.round(w.windDir/45)%8]+" "+w.wind.toFixed(1)+"m/s":"–"}</dd></div><div><dt>${t.h}</dt><dd>${w.humidity!=null?Math.round(w.humidity)+"%":"–"}</dd></div>
+  <div><dt>${t.p}</dt><dd>${lv(w.pm10,30,80,150)}</dd></div><div><dt>${t.p2}</dt><dd>${lv(w.pm25,15,35,75)}</dd></div></dl>
+  <small>${t.src} · ${w.updated.slice(11,16)} ${t.at}</small></section>`}
+fetch("data/weather.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{WX=j;paintWx()}).catch(()=>{});
+new MutationObserver(()=>{const el=document.querySelector(".wxslot");if(el&&!el.firstChild&&WX)paintWx()}).observe(document.getElementById("app"),{childList:true});
 </script>
 </body>
 </html>
