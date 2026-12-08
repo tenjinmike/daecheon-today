@@ -237,6 +237,7 @@ let LANG="ko"; try{const q=new URLSearchParams(location.search).get("lang");LANG
 if(!UI[LANG]) LANG="ko";
 const U=()=>UI[LANG];
 const secName=k=>U().sections[SECTIONS.indexOf(k)]??k;
+const byl=a=>LANG==="ko"?a.byline:(((window.TR||{})[a.id]||{})[LANG]||{}).byline||U().name;
 function T(a){if(LANG==="ko")return a;const t=(window.TR[a.id]||{})[LANG];return t?Object.assign({},a,t,{mt:true}):a}
 function setLang(l){LANG=l;try{localStorage.setItem("dt-lang",l)}catch(e){}applyLang();route()}
 function applyLang(){
@@ -250,7 +251,7 @@ function applyLang(){
 function nav(cur){$("#nav").innerHTML=SECTIONS.map(s=>`<a href="#/s/${encodeURIComponent(s)}" class="${s===cur?'on':''}">${esc(secName(s))}</a>`).join("")}
 function visual(a,big){
   if(a.image) return `<img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy">`;
-  return `<div class="typo"><div class="sec">${esc(secName(a.section))}</div>${big?`<div class="big">${esc(LANG==="ko"?(a.section==="보령"?"보령의 오늘":a.section+" 소식"):U().name)}</div>`:""}<div class="waves"></div></div>`;
+  return `<div class="typo"><div class="sec">${esc(secName(a.section))}</div>${big?`<div class="big">${esc(LANG==="ko"?(a.section==="보령"?"보령의 오늘":a.section==="오피니언"?"발행인 칼럼":a.section+" 소식"):U().name)}</div>`:""}<div class="waves"></div></div>`;
 }
 function beachCard(){const u=U();return `<section class="beach"><h4>${u.beach} <span class="live">LIVE</span></h4><div class="sub">${u.beachSub}</div>
 <div class="bgrid">
@@ -278,7 +279,7 @@ function home(sec){
   if(!L.length){$("#app").innerHTML=`<div class="front"><div style="grid-column:span 2"><p class="meta" style="padding:40px 0">${u.empty}</p></div><div>${side()}</div></div>`;wx();return}
   const [top,...rest]=L, mid=rest.slice(0,3), more=rest.slice(3);
   let h=`<div class="front">
-   <div><a class="lead" href="#/a/${top.id}"><div class="fig">${visual(top,true)}</div><span class="kick">${esc(secName(top.section))}</span><h2 class="hl">${esc(top.title)}</h2><p class="deck">${esc(top.subtitle)}</p><div class="meta" style="margin-top:10px">${esc(LANG==="ko"?top.byline:u.name)} · ${fmt(top.date)}</div></a></div>
+   <div><a class="lead" href="#/a/${top.id}"><div class="fig">${visual(top,true)}</div><span class="kick">${esc(secName(top.section))}</span><h2 class="hl">${esc(top.title)}</h2><p class="deck">${esc(top.subtitle)}</p><div class="meta" style="margin-top:10px">${esc(byl(top))} · ${fmt(top.date)}</div></a></div>
    <div class="stack">${mid.map(a=>`<article><a href="#/a/${a.id}">${a.image?`<img class="thumb" src="${esc(a.image)}" alt="" loading="lazy">`:""}<span class="kick">${esc(secName(a.section))}</span><h3 class="hl">${esc(a.title)}</h3><p>${esc(a.body[0])}</p><span class="meta">${fmt(a.date)}</span></a></article>`).join("")}</div>
    <div>${side()}</div></div>`;
   if(more.length) h+=`<div class="rowhead"><h3>${u.more}</h3></div><div class="cols">${more.map(a=>`<article><a href="#/a/${a.id}"><span class="kick">${esc(secName(a.section))}</span><h4 class="hl">${esc(a.title)}</h4><p>${esc(a.body[0])}</p></a></article>`).join("")}</div>`;
@@ -291,7 +292,7 @@ function view(id){
   const a=T(a0),u=U(); nav(a.section); document.title=a.title+" | "+u.name;
   $("#app").innerHTML=`<div class="art"><article lang="${LANG}">
    <header><span class="kick">${esc(secName(a.section))}</span><h1>${esc(a.title)}</h1>${a.subtitle?`<p class="deck">${esc(a.subtitle)}</p>`:""}
-   <div class="byline"><span><b>${esc(LANG==="ko"?a.byline:u.name)}</b> · ${u.input} ${fmt(a.date)}</span><span class="tools"><button onclick="share()">${u.share}</button><button onclick="copyLink()">${u.copy}</button><button onclick="fs(1)">A+</button><button onclick="fs(-1)">A−</button></span></div></header>
+   <div class="byline"><span><b>${esc(byl(a))}</b> · ${u.input} ${fmt(a.date)}</span><span class="tools"><button onclick="share()">${u.share}</button><button onclick="copyLink()">${u.copy}</button><button onclick="fs(1)">A+</button><button onclick="fs(-1)">A−</button></span></div></header>
    ${a.image?`<figure><img src="${esc(a.image)}" alt="${esc(a.title)}"><figcaption>${esc(a.caption||"")}</figcaption></figure>`:""}
    ${a.mt?`<div class="src" style="margin:0 0 20px">${u.mtNote}</div>`:""}
    <div class="body" id="body">${a.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
