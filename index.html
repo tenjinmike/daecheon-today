@@ -254,7 +254,7 @@ function eventsBlock(){
 function home(sec){
   const u=U(); nav(sec||"전체"); document.title=u.name+" | "+u.motto;
   const L=(sec&&sec!=="전체"?A.filter(a=>a.section===sec):A).map(T);
-  if(!L.length){$("#app").innerHTML=`<div class="front"><div style="grid-column:span 2"><p class="meta" style="padding:40px 0">${u.empty}</p></div><div>${side()}</div></div>`return}
+  if(!L.length){$("#app").innerHTML=`<div class="front"><div style="grid-column:span 2"><p class="meta" style="padding:40px 0">${u.empty}</p></div><div>${side()}</div></div>`;return}
   const [top,...rest]=L, mid=rest.slice(0,3), more=rest.slice(3);
   let h=`<div class="front">
    <div><a class="lead" href="a/${top.id}/"><div class="fig">${visual(top,true)}</div><span class="kick">${esc(secName(top.section))}</span><h2 class="hl">${esc(top.title)}</h2><p class="deck">${esc(top.subtitle)}</p><div class="meta" style="margin-top:10px">${esc(byl(top))} · ${fmt(top.date)}</div></a></div>
@@ -269,7 +269,7 @@ function view(id){
   const a=T(a0),u=U(); nav(a.section); document.title=a.title+" | "+u.name;
   $("#app").innerHTML=`<div class="art"><article lang="${LANG}">
    <header><span class="kick">${esc(secName(a.section))}</span><h1>${esc(a.title)}</h1>${a.subtitle?`<p class="deck">${esc(a.subtitle)}</p>`:""}
-   <div class="byline"><span><b>${esc(byl(a))}</b> · ${u.input} ${fmt(a.date)}</span><span class="tools"><button onclick="share()">${u.share}</button><button onclick="copyLink()">${u.copy}</button></span></div></header>
+   <div class="byline"><span><b>${esc(byl(a))}</b> · ${u.input} ${fmt(a.date)}</span><span class="tools">${navigator.share?`<button onclick="share()">${u.share}</button>`:""}<button onclick="copyLink()">${u.copy}</button></span></div></header>
    ${a.image?`<figure><img src="${esc(a.image)}" alt="${esc(a.title)}"><figcaption>${esc(a.caption||"")}</figcaption></figure>`:""}
    ${a.mt?`<div class="src" style="margin:0 0 20px">${u.mtNote}</div>`:""}
    <div class="body ${/^[0-9\[\(\'"‘“]/.test(a.body[0])?'':'dc'}" id="body">${a.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
