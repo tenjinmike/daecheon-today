@@ -48,7 +48,6 @@ a:hover .hl{text-decoration:underline;text-decoration-thickness:1px;text-underli
 .theme:hover{background:rgba(255,255,255,.2)}
 select.theme{appearance:none;-webkit-appearance:none;padding:3px 12px}
 select.theme option{color:#111}
-.typo{border:0}
 
 /* masthead */
 .mast{padding:26px 0 0;text-align:center}
@@ -81,14 +80,16 @@ nav.sec a.on::after{content:"";position:absolute;left:16px;right:16px;bottom:0;h
 .front>div:first-child{padding-left:0;border-right:1px solid var(--rule)}
 .front>div:last-child{padding-right:0;border-left:1px solid var(--rule)}
 .kick{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.06em}
-.lead .fig{aspect-ratio:16/10;margin-bottom:14px;overflow:hidden;background:var(--navy)}
+.lead .fig{aspect-ratio:16/10;margin-bottom:14px;overflow:hidden;background:var(--navy);border-radius:4px}
 .lead .fig img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
 .lead:hover .fig img{transform:scale(1.03)}
-.typo{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;color:#fff;
-  background:radial-gradient(120% 90% at 90% 10%,rgba(255,255,255,.12),transparent 60%),linear-gradient(135deg,var(--navy),var(--sea))}
-.typo .sec{font-family:var(--serif);font-size:15px;letter-spacing:.4em;opacity:.75}
-.typo .big{font-family:var(--serif);font-weight:900;font-size:42px;line-height:1.15;margin-top:6px}
-.typo .waves{height:26px;margin-top:18px;opacity:.35;background:repeating-radial-gradient(circle at 0 100%,transparent 0 10px,#fff 10px 11px) 0 0/44px 26px repeat-x}
+.typo{position:relative;width:100%;height:100%;overflow:hidden}
+.typo svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.typo .cap{position:absolute;left:26px;top:22px;color:#fff;text-shadow:0 1px 8px rgba(0,40,80,.35)}
+.typo .sec{font-family:var(--sans);font-weight:800;font-size:12px;letter-spacing:.3em;opacity:.95}
+.typo .big{font-family:var(--serif);font-weight:900;font-size:38px;line-height:1.15;margin-top:4px}
+.typo .w1{animation:sway 7s ease-in-out infinite alternate}.typo .w2{animation:sway 9s ease-in-out infinite alternate-reverse}
+@keyframes sway{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
 .lead h2{font-family:var(--serif);font-weight:900;font-size:34px;line-height:1.28;margin:6px 0 10px;letter-spacing:-.03em}
 .lead p.deck{font-size:16px;color:var(--ink2);margin:0}
 .meta{font-size:12.5px;color:var(--mute)}
@@ -194,7 +195,7 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
   .front{grid-template-columns:1fr;margin-top:18px}
   .front>div{padding:0 0 20px!important;border:0!important}
   .lead h2{font-size:26px}
-  .typo .big{font-size:30px}
+  .typo .big{font-size:28px}
   .cols{grid-template-columns:1fr}
   .cols>article{padding:0 0 16px;border-left:0;border-bottom:1px solid var(--rule);margin-bottom:16px}
   .art h1{font-size:28px}
@@ -228,7 +229,7 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
 <script src="data/events.js"></script>
 <script src="data/i18n.js"></script>
 <script>
-const SECTIONS=["전체","보령","충남","대전","스포츠","생활","농어업","관광","의회","오피니언"];
+const SECTIONS=["전체","보령","충남","스포츠","생활","농어업","관광","의회","오피니언"];
 const A=(window.ARTICLES||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -249,9 +250,20 @@ function applyLang(){
   $("#langSel").value=LANG; $("#tick").innerHTML=A.map(a=>`<a href="a/${a.id}/">${esc(T(a).title)}</a>`).join(""); paintBtn();
 }
 function nav(cur){$("#nav").innerHTML=SECTIONS.filter(k=>k==="전체"||A.some(a=>a.section===k)).map(s=>`<a href="#/s/${encodeURIComponent(s)}" class="${s===cur?'on':''}">${esc(secName(s))}</a>`).join("")}
+const PAL={"보령":["#8fd3f4","#dff6ff","#2bb3c0","#12849a","#fff3c4","#ffe9a8"],"오피니언":["#ffb88c","#ffe3c2","#ee8a6b","#c4566a","#fff0d0","#f6d7a8"],"스포츠":["#ffd27f","#fff3d6","#ff9d5c","#e76f51","#fffbe8","#f8e3b0"],"충남":["#9bd4ff","#e6f5ff","#4aa3df","#2b78b8","#fff6cf","#f5e6b3"],"생활":["#c3e8a8","#f1fbe6","#6cc08b","#3f9a6e","#fffbe0","#f1e8bf"],"농어업":["#bfe6a0","#f3fbe4","#5fb49c","#35877a","#fff8d0","#efe2b0"]};
+function scene(sec){const c=PAL[sec]||PAL["보령"],id="g"+SECTIONS.indexOf(sec);
+return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#${id})"/>
+<circle cx="640" cy="120" r="54" fill="${c[4]}" opacity=".95"/><circle cx="640" cy="120" r="84" fill="${c[4]}" opacity=".25"/>
+<g fill="#fff" opacity=".8"><ellipse cx="170" cy="150" rx="70" ry="14"/><ellipse cx="225" cy="138" rx="48" ry="12"/><ellipse cx="470" cy="90" rx="44" ry="9"/></g>
+<path class="w1" d="M-40 300 Q60 276 160 300 T360 300 T560 300 T760 300 T960 300 V520 H-40Z" fill="${c[2]}" opacity=".85"/>
+<path class="w2" d="M-40 340 Q80 314 200 340 T440 340 T680 340 T920 340 V520 H-40Z" fill="${c[3]}" opacity=".9"/>
+<path d="M-40 420 Q200 380 420 412 T860 400 V520 H-40Z" fill="${c[5]}"/>
+<path d="M-40 418 Q200 378 420 410 T860 398" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/>
+<g stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".9"><path d="M300 170q9-9 18 0q9-9 18 0"/><path d="M352 200q7-7 14 0q7-7 14 0"/></g></svg>`}
 function visual(a,big){
   if(a.image) return `<img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy">`;
-  return `<div class="typo"><div class="sec">${esc(secName(a.section))}</div>${big?`<div class="big">${esc(LANG==="ko"?(a.section==="보령"?"보령의 오늘":a.section==="오피니언"?"발행인 칼럼":a.section+" 소식"):U().name)}</div>`:""}<div class="waves"></div></div>`;
+  return `<div class="typo">${scene(a.section)}<div class="cap"><div class="sec">${esc(secName(a.section))}</div>${big?`<div class="big">${esc(LANG==="ko"?(a.section==="보령"?"보령의 오늘":a.section==="오피니언"?"발행인 칼럼":a.section+" 소식"):U().name)}</div>`:""}</div></div>`;
 }
 function side(){const u=U();return `<div class="side"><h5 style="margin-top:0">${u.popular}</h5><ol class="rank">${A.slice(0,5).map(a=>`<li><a href="a/${a.id}/"><span class="hl">${esc(T(a).title)}</span></a></li>`).join("")}</ol></div>`}
 function eventsBlock(){
