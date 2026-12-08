@@ -228,7 +228,6 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
     <p><b>제호</b> 대천투데이 · <b>등록번호</b> 충남,아00703 · <b>등록일</b> 2026년 11월 25일 · <b>발행일</b> 2026년 12월 5일</p>
     <p><b>발행인·편집인</b> 임성민 · <b>청소년보호책임자</b> 임성민 · <a href="#/policy" style="text-decoration:underline">청소년보호정책</a></p>
     <p><b>발행소</b> 충청남도 보령시 고잠2길 4-9 (신흑동)</p>
-    <p id="visits" style="margin-top:10px;display:none">오늘 방문 <b id="v-today">–</b> · 전체 방문 <b id="v-total">–</b></p>
   </div>
 </div></footer>
 <script src="data/articles.js"></script>
@@ -310,15 +309,6 @@ window.addEventListener("hashchange",route); applyLang(); route();
 
 function wx(){}
 
-// 방문자 수 (브라우저당 하루 1회 집계) — counterapi.dev
-(async()=>{try{
-  const NS="daecheon-today",day=new Date(Date.now()+9*3600e3).toISOString().slice(0,10).replaceAll("-","");
-  let seen=null;try{seen=localStorage.getItem("dt-visit")}catch(e){}
-  const act=seen===day?"":"/up"; const g=k=>fetch(`https://api.counterapi.dev/v1/${NS}/${k}${act}`).then(r=>r.json());
-  const [t,d]=await Promise.all([g("total"),g("d"+day)]);
-  try{localStorage.setItem("dt-visit",day)}catch(e){}
-  if(t&&t.count!=null){document.getElementById("v-total").textContent=t.count.toLocaleString();document.getElementById("v-today").textContent=((d&&d.count)||0).toLocaleString();document.getElementById("visits").style.display=""}
-}catch(e){}})();
 </script>
 </body>
 </html>
