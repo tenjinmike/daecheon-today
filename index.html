@@ -45,6 +45,8 @@ a:hover .hl{text-decoration:underline;text-decoration-thickness:1px;text-underli
 .util a:hover{color:#fff}
 .theme{font:inherit;font-size:12px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);padding:3px 10px;border-radius:20px;cursor:pointer}
 .theme:hover{background:rgba(255,255,255,.2)}
+select.theme{appearance:none;-webkit-appearance:none;padding:3px 12px}
+select.theme option{color:#111}
 .typo{border:0}
 
 /* masthead */
@@ -146,7 +148,7 @@ nav.sec a.on::after{content:"";position:absolute;left:16px;right:16px;bottom:0;h
 .ev b{display:inline-block;min-width:42px;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
 .ev small{display:block;color:var(--mute);font-size:12px;margin-left:42px}
 .ev.hot{background:linear-gradient(90deg,rgba(255,77,94,.12),transparent);padding-left:6px;margin-left:-6px}
-.ev.hot::after{content:"주목";font-size:10.5px;font-weight:800;color:var(--accent);margin-left:6px}
+.ev.hot::after{content:attr(data-hot);font-size:10.5px;font-weight:800;color:var(--accent);margin-left:6px}
 .evsrc{font-size:12px;color:var(--mute);margin-top:8px}
 @media (max-width:1024px){.ev-days{grid-template-columns:repeat(2,1fr)}.ev-day:nth-child(odd){border-left:0;padding-left:0}}
 @media (max-width:720px){.ev-days{grid-template-columns:1fr}.ev-day{border-left:0;padding-left:0;border-bottom:1px solid var(--rule)}}
@@ -202,15 +204,15 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
 </style>
 </head>
 <body>
-<div class="util"><div class="wrap"><div id="today"></div><div class="r"><span>보령 <b id="u-t">–</b></span><a href="mailto:admin@daecheon.co.kr">제보하기</a><a href="mailto:admin@daecheon.co.kr?subject=광고문의">광고문의</a><button class="theme" id="themeBtn" onclick="toggleTheme()">☀ 밝은 화면</button></div></div></div>
+<div class="util"><div class="wrap"><div id="today"></div><div class="r"><span><b id="u-t">–</b></span><select id="langSel" class="theme" onchange="setLang(this.value)" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="vi">Tiếng Việt</option></select><a href="mailto:admin@daecheon.co.kr" id="t-tip">제보하기</a><a href="mailto:admin@daecheon.co.kr?subject=광고문의" id="t-adq">광고문의</a><button class="theme" id="themeBtn" onclick="toggleTheme()">☀ 밝은 화면</button></div></div></div>
 <header class="mast wrap">
-  <div class="edition"><span>충남 보령 지역 인터넷신문</span><span>등록번호 충남,아00703</span></div>
-  <a href="#/"><div class="logo">대천<i>투데이</i></div></a>
-  <div class="motto">보령의 오늘을 전합니다</div>
+  <div class="edition"><span id="t-regional">충남 보령 지역 인터넷신문</span><span id="t-reg">등록번호 충남,아00703</span></div>
+  <a href="#/"><div class="logo" id="t-logo">대천<i>투데이</i></div></a>
+  <div class="motto" id="t-motto">보령의 오늘을 전합니다</div>
   <div class="double"></div>
 </header>
 <nav class="sec"><div class="wrap" id="nav"></div></nav>
-<div class="ticker"><div class="wrap"><span class="lbl">주요뉴스</span><div class="run"><span id="tick"></span></div></div></div>
+<div class="ticker"><div class="wrap"><span class="lbl" id="t-ticker">주요뉴스</span><div class="run"><span id="tick"></span></div></div></div>
 <main class="wrap" id="app"></main>
 <footer><div class="wrap">
   <div><div class="flogo">대천<i>투데이</i></div></div>
@@ -223,88 +225,94 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
 </div></footer>
 <script src="data/articles.js"></script>
 <script src="data/events.js"></script>
+<script src="data/i18n.js"></script>
 <script>
 const SECTIONS=["전체","보령","충남","생활","농어업","관광","의회","오피니언"];
 const A=(window.ARTICLES||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=d=>d.replaceAll("-",".");
-const dstr=new Date().toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
-$("#today").textContent=dstr;
-$("#tick").innerHTML=A.map(a=>`<a href="#/a/${a.id}">${esc(a.title)}</a>`).join("");
-
-function nav(cur){$("#nav").innerHTML=SECTIONS.map(s=>`<a href="#/s/${encodeURIComponent(s)}" class="${s===cur?'on':''}">${s}</a>`).join("")}
+let LANG="ko"; try{const q=new URLSearchParams(location.search).get("lang");LANG=q||localStorage.getItem("dt-lang")||((navigator.language||"ko").slice(0,2));}catch(e){}
+if(!UI[LANG]) LANG="ko";
+const U=()=>UI[LANG];
+const secName=k=>U().sections[SECTIONS.indexOf(k)]??k;
+function T(a){if(LANG==="ko")return a;const t=(window.TR[a.id]||{})[LANG];return t?Object.assign({},a,t,{mt:true}):a}
+function setLang(l){LANG=l;try{localStorage.setItem("dt-lang",l)}catch(e){}applyLang();route()}
+function applyLang(){
+  const u=U(); document.documentElement.lang=LANG;
+  $("#today").textContent=new Date().toLocaleDateString(u.locale,{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+  $("#t-tip").textContent=u.tip;$("#t-adq").textContent=u.adq;$("#t-regional").textContent=u.regional;$("#t-reg").textContent=u.reg;$("#t-ticker").textContent=u.ticker;$("#t-motto").textContent=u.motto;
+  $("#t-logo").innerHTML=LANG==="ja"?"大川<i>トゥデイ</i>":(LANG==="ko"?"대천<i>투데이</i>":"Daecheon<i> Today</i>");
+  $("#t-logo").style.fontSize=(LANG==="en"||LANG==="vi")?"":"";
+  $("#langSel").value=LANG; $("#tick").innerHTML=A.map(a=>`<a href="#/a/${a.id}">${esc(T(a).title)}</a>`).join(""); paintBtn();
+}
+function nav(cur){$("#nav").innerHTML=SECTIONS.map(s=>`<a href="#/s/${encodeURIComponent(s)}" class="${s===cur?'on':''}">${esc(secName(s))}</a>`).join("")}
 function visual(a,big){
   if(a.image) return `<img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy">`;
-  return `<div class="typo"><div class="sec">${esc(a.section)}</div>${big?`<div class="big">${esc(a.section==="보령"?"보령의 오늘":a.section+" 소식")}</div>`:""}<div class="waves"></div></div>`;
+  return `<div class="typo"><div class="sec">${esc(secName(a.section))}</div>${big?`<div class="big">${esc(LANG==="ko"?(a.section==="보령"?"보령의 오늘":a.section+" 소식"):U().name)}</div>`:""}<div class="waves"></div></div>`;
 }
-function beachCard(){return `<section class="beach"><h4>대천해수욕장 지금 <span class="live">LIVE</span></h4><div class="sub">5분마다 자동 갱신 · 대천 앞바다 관측·예보값</div>
+function beachCard(){const u=U();return `<section class="beach"><h4>${u.beach} <span class="live">LIVE</span></h4><div class="sub">${u.beachSub}</div>
 <div class="bgrid">
-<div><small>기온</small><strong id="b-t">–</strong><em id="b-w"></em></div>
-<div><small>물결 높이</small><strong id="b-wave">–</strong></div>
-<div><small>바닷물 온도</small><strong id="b-sst">–</strong></div>
-<div><small>바람</small><strong id="b-wind">–</strong></div>
-<div><small>미세먼지 PM10</small><strong id="b-pm">–</strong></div>
-<div><small>오늘 해넘이</small><strong id="b-sun">–</strong></div>
+<div><small>${u.temp}</small><strong id="b-t">–</strong><em id="b-w"></em></div>
+<div><small>${u.wave}</small><strong id="b-wave">–</strong></div>
+<div><small>${u.sst}</small><strong id="b-sst">–</strong></div>
+<div><small>${u.wind}</small><strong id="b-wind">–</strong></div>
+<div><small>${u.pm}</small><strong id="b-pm">–</strong></div>
+<div><small>${u.sunset}</small><strong id="b-sun">–</strong></div>
 </div>
-<div class="links"><a href="https://www.khoa.go.kr" target="_blank" rel="noopener">국립해양조사원</a><a href="https://www.weather.go.kr" target="_blank" rel="noopener">기상청</a></div></section>`}
-function side(){return `<div class="side">${beachCard()}<h5>많이 본 기사</h5><ol class="rank">${A.slice(0,5).map(a=>`<li><a href="#/a/${a.id}"><span class="hl">${esc(a.title)}</span></a></li>`).join("")}</ol><div class="ad"><b>이 자리에 광고를</b>보령 시민이 매일 보는 지면 · 300×250<br>admin@daecheon.co.kr</div></div>`}
-
-
+<div class="links"><a href="https://www.khoa.go.kr" target="_blank" rel="noopener">KHOA</a><a href="https://www.weather.go.kr" target="_blank" rel="noopener">KMA</a></div></section>`}
+function side(){const u=U();return `<div class="side">${beachCard()}<h5>${u.popular}</h5><ol class="rank">${A.slice(0,5).map(a=>`<li><a href="#/a/${a.id}"><span class="hl">${esc(T(a).title)}</span></a></li>`).join("")}</ol><div class="ad"><b>${u.adBox}</b>${u.adBoxSub}<br>admin@daecheon.co.kr</div></div>`}
 function eventsBlock(){
-  const E=window.EVENTS||[]; if(!E.length) return "";
+  const E=window.EVENTS||[]; if(!E.length) return ""; const u=U(); const tr=(window.EVENTS_TR||{})[LANG];
   const todayISO=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
   const days=[...new Set(E.map(e=>e.d))].filter(d=>d>=todayISO).slice(0,5);
   if(!days.length) return "";
-  const W=["일","월","화","수","목","금","토"];
-  return `<div class="rowhead"><h3>보령 이번 주 행사</h3><a href="https://www.brcn.go.kr" target="_blank" rel="noopener">보령시청 →</a></div>
-  <div class="events"><div class="ev-days">${days.map(d=>{const dt=new Date(d+"T00:00:00+09:00");return `<div class="ev-day ${d===todayISO?'today':''}"><h6>${dt.getMonth()+1}월 ${dt.getDate()}일 <span>${W[dt.getDay()]}요일${d===todayISO?' · 오늘':''}</span></h6>${E.filter(e=>e.d===d).map(e=>`<div class="ev ${e.hot?'hot':''}"><b>${e.t}</b>${esc(e.n)}<small>${esc(e.p)}</small></div>`).join("")}</div>`}).join("")}</div>
-  <div class="evsrc">자료: ${esc(window.EVENTS_SOURCE||"")} · 일정은 주최 측 사정으로 바뀔 수 있습니다.</div></div>`;
+  return `<div class="rowhead"><h3>${u.events}</h3><a href="https://www.brcn.go.kr" target="_blank" rel="noopener">${u.city}</a></div>
+  <div class="events"><div class="ev-days">${days.map(d=>{const dt=new Date(d+"T00:00:00+09:00");return `<div class="ev-day ${d===todayISO?'today':''}"><h6>${u.dayFmt(dt.getMonth()+1,dt.getDate(),u.days[dt.getDay()])}${d===todayISO?' · '+u.today:''}</span></h6>${E.map((e,i)=>[e,i]).filter(([e])=>e.d===d).map(([e,i])=>`<div class="ev ${e.hot?'hot':''}" data-hot="${u.hot}"><b>${e.t}</b>${esc(tr&&tr[i]||e.n)}<small>${esc(e.p)}</small></div>`).join("")}</div>`}).join("")}</div>
+  <div class="evsrc">${u.src}: ${esc(window.EVENTS_SOURCE||"")} · ${u.evNote}</div></div>`;
 }
 function home(sec){
-  nav(sec||"전체"); document.title="대천투데이 | 보령의 오늘을 전합니다";
-  const L=sec&&sec!=="전체"?A.filter(a=>a.section===sec):A;
-  if(!L.length){$("#app").innerHTML=`<div class="front"><div style="grid-column:span 2"><p class="meta" style="padding:40px 0">이 분야 기사를 준비하고 있습니다.</p></div><div>${side()}</div></div>`;wx();return}
+  const u=U(); nav(sec||"전체"); document.title=u.name+" | "+u.motto;
+  const L=(sec&&sec!=="전체"?A.filter(a=>a.section===sec):A).map(T);
+  if(!L.length){$("#app").innerHTML=`<div class="front"><div style="grid-column:span 2"><p class="meta" style="padding:40px 0">${u.empty}</p></div><div>${side()}</div></div>`;wx();return}
   const [top,...rest]=L, mid=rest.slice(0,3), more=rest.slice(3);
   let h=`<div class="front">
-   <div><a class="lead" href="#/a/${top.id}"><div class="fig">${visual(top,true)}</div><span class="kick">${esc(top.section)}</span><h2 class="hl">${esc(top.title)}</h2><p class="deck">${esc(top.subtitle)}</p><div class="meta" style="margin-top:10px">${esc(top.byline)} · ${fmt(top.date)}</div></a></div>
-   <div class="stack">${mid.map(a=>`<article><a href="#/a/${a.id}">${a.image?`<img class="thumb" src="${esc(a.image)}" alt="" loading="lazy">`:""}<span class="kick">${esc(a.section)}</span><h3 class="hl">${esc(a.title)}</h3><p>${esc(a.body[0])}</p><span class="meta">${fmt(a.date)}</span></a></article>`).join("")}</div>
+   <div><a class="lead" href="#/a/${top.id}"><div class="fig">${visual(top,true)}</div><span class="kick">${esc(secName(top.section))}</span><h2 class="hl">${esc(top.title)}</h2><p class="deck">${esc(top.subtitle)}</p><div class="meta" style="margin-top:10px">${esc(LANG==="ko"?top.byline:u.name)} · ${fmt(top.date)}</div></a></div>
+   <div class="stack">${mid.map(a=>`<article><a href="#/a/${a.id}">${a.image?`<img class="thumb" src="${esc(a.image)}" alt="" loading="lazy">`:""}<span class="kick">${esc(secName(a.section))}</span><h3 class="hl">${esc(a.title)}</h3><p>${esc(a.body[0])}</p><span class="meta">${fmt(a.date)}</span></a></article>`).join("")}</div>
    <div>${side()}</div></div>`;
-  if(more.length) h+=`<div class="rowhead"><h3>더 많은 소식</h3></div><div class="cols">${more.map(a=>`<article><a href="#/a/${a.id}"><span class="kick">${esc(a.section)}</span><h4 class="hl">${esc(a.title)}</h4><p>${esc(a.body[0])}</p></a></article>`).join("")}</div>`;
+  if(more.length) h+=`<div class="rowhead"><h3>${u.more}</h3></div><div class="cols">${more.map(a=>`<article><a href="#/a/${a.id}"><span class="kick">${esc(secName(a.section))}</span><h4 class="hl">${esc(a.title)}</h4><p>${esc(a.body[0])}</p></a></article>`).join("")}</div>`;
   if(!sec||sec==="전체"||sec==="보령") h+=eventsBlock();
-  h+=`<div class="bigad"><b>보령 가게·기관 광고를 받습니다</b>배너·기사형 광고 문의 admin@daecheon.co.kr</div>`;
+  h+=`<div class="bigad"><b>${u.bigAd}</b>${u.bigAdSub} admin@daecheon.co.kr</div>`;
   $("#app").innerHTML=h; wx();
 }
 function view(id){
-  const a=A.find(x=>x.id===id); if(!a){home();return}
-  nav(a.section); document.title=a.title+" | 대천투데이";
-  $("#app").innerHTML=`<div class="art"><article>
-   <header><span class="kick">${esc(a.section)}</span><h1>${esc(a.title)}</h1>${a.subtitle?`<p class="deck">${esc(a.subtitle)}</p>`:""}
-   <div class="byline"><span><b>${esc(a.byline)}</b> · 입력 ${fmt(a.date)}</span><span class="tools"><button onclick="share()">공유</button><button onclick="copyLink()">링크 복사</button><button onclick="fs(1)">가+</button><button onclick="fs(-1)">가−</button></span></div></header>
+  const a0=A.find(x=>x.id===id); if(!a0){home();return}
+  const a=T(a0),u=U(); nav(a.section); document.title=a.title+" | "+u.name;
+  $("#app").innerHTML=`<div class="art"><article lang="${LANG}">
+   <header><span class="kick">${esc(secName(a.section))}</span><h1>${esc(a.title)}</h1>${a.subtitle?`<p class="deck">${esc(a.subtitle)}</p>`:""}
+   <div class="byline"><span><b>${esc(LANG==="ko"?a.byline:u.name)}</b> · ${u.input} ${fmt(a.date)}</span><span class="tools"><button onclick="share()">${u.share}</button><button onclick="copyLink()">${u.copy}</button><button onclick="fs(1)">A+</button><button onclick="fs(-1)">A−</button></span></div></header>
    ${a.image?`<figure><img src="${esc(a.image)}" alt="${esc(a.title)}"><figcaption>${esc(a.caption||"")}</figcaption></figure>`:""}
+   ${a.mt?`<div class="src" style="margin:0 0 20px">${u.mtNote}</div>`:""}
    <div class="body" id="body">${a.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
-   ${a.source?`<div class="src">자료 · ${esc(a.source)}</div>`:""}
-   <p class="copy">ⓒ 대천투데이 · 무단 전재 및 재배포 금지</p>
-   <div class="rowhead"><h3>함께 볼 기사</h3></div>
-   <div class="cols">${A.filter(x=>x.id!==a.id).slice(0,3).map(x=>`<article><a href="#/a/${x.id}"><span class="kick">${esc(x.section)}</span><h4 class="hl">${esc(x.title)}</h4></a></article>`).join("")}</div>
+   ${a0.source?`<div class="src">${u.src} · ${esc(a0.source)}</div>`:""}
+   <p class="copy">ⓒ ${u.name}</p>
+   <div class="rowhead"><h3>${u.related}</h3></div>
+   <div class="cols">${A.filter(x=>x.id!==a.id).slice(0,3).map(T).map(x=>`<article><a href="#/a/${x.id}"><span class="kick">${esc(secName(x.section))}</span><h4 class="hl">${esc(x.title)}</h4></a></article>`).join("")}</div>
   </article>${side()}</div>`;
   window.scrollTo(0,0); wx();
 }
 function policy(){nav("");$("#app").innerHTML=`<div class="art"><article><header><h1>청소년보호정책</h1></header><div class="body"><p>대천투데이는 「청소년 보호법」 등 관련 법령에 따라 청소년유해정보를 게재하지 않으며, 유해정보가 발견되면 즉시 삭제 등 필요한 조치를 합니다.</p><p>기사 작성·편집 담당자에게 청소년보호 교육을 실시하고, 유해정보로 인한 피해 상담·신고는 청소년보호책임자(임성민, admin@daecheon.co.kr)가 신속히 처리합니다. (시행일 2026년 12월 5일)</p></div></article>${side()}</div>`;wx()}
 function curTheme(){return document.documentElement.getAttribute("data-theme")||"dark"}
-function paintBtn(){const b=document.getElementById("themeBtn");if(b)b.textContent=curTheme()==="dark"?"☀ 밝은 화면":"☾ 어두운 화면"}
+function paintBtn(){const b=document.getElementById("themeBtn");if(b)b.textContent=curTheme()==="dark"?U().light:U().dark}
 function toggleTheme(){const n=curTheme()==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",n);try{localStorage.setItem("dt-theme",n)}catch(e){}paintBtn()}
-paintBtn();
 let fz=0;function fs(d){fz=Math.max(-2,Math.min(4,fz+d));document.querySelectorAll("#body p").forEach(p=>p.style.fontSize=(18.5+fz*1.5)+"px")}
 function share(){const d={title:document.title,url:location.href};if(navigator.share)navigator.share(d).catch(()=>{});else copyLink()}
-function copyLink(){navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>alert("링크를 복사했습니다"))}
+function copyLink(){navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>alert(U().copied))}
 function route(){const p=(location.hash.slice(1)||"/").split("/");if(p[1]==="a")view(p[2]);else if(p[1]==="s")home(decodeURIComponent(p[2]));else if(p[1]==="policy")policy();else home()}
-window.addEventListener("hashchange",route);route();
+window.addEventListener("hashchange",route); applyLang(); route();
 
 // 무료 공공 데이터 (키 불필요) — Open-Meteo: 대천해수욕장 좌표
 const LAT=36.316,LON=126.512;
-const WC={0:"맑음",1:"대체로 맑음",2:"구름 조금",3:"흐림",45:"안개",48:"안개",51:"이슬비",53:"이슬비",55:"이슬비",61:"비",63:"비",65:"강한 비",71:"눈",73:"눈",75:"많은 눈",77:"싸락눈",80:"소나기",81:"소나기",82:"강한 소나기",85:"눈 소나기",86:"눈 소나기",95:"뇌우"};
-const DIR=d=>["북","북동","동","남동","남","남서","서","북서"][Math.round(d/45)%8];
 let W=null,WT=0;
 async function wx(){
   const set=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};
@@ -317,12 +325,12 @@ async function wx(){
         j(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${LAT}&longitude=${LON}&current=pm10&timezone=Asia%2FSeoul`)]);
       W={w,m,q};WT=Date.now();
     }
-    const {w,m,q}=W;
-    if(w&&w.current){const t=Math.round(w.current.temperature_2m)+"°";set("b-t",t);set("u-t",t+" "+(WC[w.current.weather_code]||""));set("b-w",WC[w.current.weather_code]||"");
-      set("b-wind",`${DIR(w.current.wind_direction_10m)} ${w.current.wind_speed_10m.toFixed(1)}m/s`);
+    const {w,m,q}=W,u=U();
+    if(w&&w.current){const t=Math.round(w.current.temperature_2m)+"°",c=u.wc[w.current.weather_code]||"";set("b-t",t);set("u-t",(LANG==="ko"?"보령 ":"Boryeong ")+t+" "+c);set("b-w",c);
+      set("b-wind",`${u.dir[Math.round(w.current.wind_direction_10m/45)%8]} ${w.current.wind_speed_10m.toFixed(1)}m/s`);
       if(w.daily&&w.daily.sunset) set("b-sun",w.daily.sunset[0].slice(11,16));}
     if(m&&m.current){if(m.current.wave_height!=null)set("b-wave",m.current.wave_height.toFixed(1)+"m");if(m.current.sea_surface_temperature!=null)set("b-sst",m.current.sea_surface_temperature.toFixed(1)+"°");}
-    if(q&&q.current&&q.current.pm10!=null){const v=Math.round(q.current.pm10);set("b-pm",v+" "+(v<=30?"좋음":v<=80?"보통":v<=150?"나쁨":"매우나쁨"));}
+    if(q&&q.current&&q.current.pm10!=null){const v=Math.round(q.current.pm10);set("b-pm",v+" "+u.pmLv[v<=30?0:v<=80?1:v<=150?2:3]);}
   }catch(e){}
 }
 setInterval(()=>{W=null;wx()},300000);
