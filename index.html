@@ -152,6 +152,18 @@ figcaption{font-size:13px;color:var(--mute);padding:8px 0;border-bottom:1px soli
 .body.dc p:first-child::first-letter{font-family:var(--serif);font-weight:900;float:left;font-size:64px;line-height:.9;padding:6px 10px 0 0;color:var(--gold)}
 .src{margin-top:30px;font-size:13px;color:var(--ink2);background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--gold);padding:12px 14px}
 
+/* 언어별 글꼴 */
+html[lang="ja"]{--serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif!important;--sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif!important}
+html[lang="en"],html[lang="vi"]{--serif:"Noto Serif",Georgia,"Times New Roman",serif!important;--sans:"Noto Sans","Segoe UI",Roboto,Arial,sans-serif!important}
+html[lang="en"] body,html[lang="vi"] body{letter-spacing:0}
+html[lang="en"] .logo,html[lang="vi"] .logo{letter-spacing:-1px;font-size:56px}
+html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3,html[lang="en"] h4,html[lang="vi"] h1,html[lang="vi"] h2,html[lang="vi"] h3,html[lang="vi"] h4{letter-spacing:-.01em!important;font-weight:700}
+html[lang="vi"] .lead h2,html[lang="vi"] .art h1{line-height:1.38}
+html[lang="ja"] .lead h2,html[lang="ja"] .art h1{letter-spacing:-.01em}
+html[lang="en"] .motto,html[lang="vi"] .motto{letter-spacing:.18em}
+html[lang="en"] .body p,html[lang="vi"] .body p{line-height:1.75}
+@media (max-width:720px){html[lang="en"] .logo,html[lang="vi"] .logo{font-size:38px}}
+
 /* footer */
 footer{background:var(--navy);border-top:1px solid var(--rule);color:#b8c4d3;font-size:13px;margin-top:40px}
 footer .wrap{padding:34px 24px 46px;display:grid;grid-template-columns:220px 1fr;gap:30px}
@@ -211,14 +223,17 @@ const A=(window.ARTICLES||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=d=>d.replaceAll("-",".");
-let LANG="ko"; try{const q=new URLSearchParams(location.search).get("lang");LANG=q||localStorage.getItem("dt-lang")||"ko";}catch(e){}
+let LANG="ko"; try{const q=new URLSearchParams(location.search).get("lang");LANG=q||localStorage.getItem("dt-lang")||"ko";if(q)localStorage.setItem("dt-lang",q);}catch(e){}
 if(!UI[LANG]) LANG="ko";
 const U=()=>UI[LANG];
 const secName=k=>U().sections[SECTIONS.indexOf(k)]??k;
 const byl=a=>LANG==="ko"?a.byline:(((window.TR||{})[a.id]||{})[LANG]||{}).byline||U().name;
 function T(a){if(LANG==="ko")return a;const t=(window.TR[a.id]||{})[LANG];return t?Object.assign({},a,t,{mt:true}):a}
 function setLang(l){LANG=l;try{localStorage.setItem("dt-lang",l)}catch(e){}applyLang();route()}
+const FONTS={ja:"https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Serif+JP:wght@500;700;900&display=swap",en:"https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;800&family=Noto+Serif:wght@500;700;900&display=swap"};FONTS.vi=FONTS.en;
+function loadFont(){const u=FONTS[LANG];if(!u||document.querySelector(`link[href="${u}"]`))return;const l=document.createElement("link");l.rel="stylesheet";l.href=u;document.head.appendChild(l)}
 function applyLang(){
+  loadFont();
   const u=U(); document.documentElement.lang=LANG;
   $("#today").textContent=new Date().toLocaleDateString(u.locale,{year:"numeric",month:"long",day:"numeric",weekday:"long"});
   $("#t-tip").textContent=u.tip;$("#t-regional").textContent=u.regional;$("#t-adq").textContent=u.adq;$("#t-ticker").textContent=u.ticker;$("#t-motto").textContent=u.motto;
@@ -272,7 +287,7 @@ function view(id){
    <div class="byline"><span><b>${esc(byl(a))}</b> · ${u.input} ${fmt(a.date)}</span><span class="tools">${navigator.share?`<button onclick="share()">${u.share}</button>`:""}<button onclick="copyLink()">${u.copy}</button></span></div></header>
    ${a.image?`<figure><img src="${esc(a.image)}" alt="${esc(a.title)}"><figcaption>${esc(a.caption||"")}</figcaption></figure>`:""}
    ${a.mt?`<div class="src" style="margin:0 0 20px">${u.mtNote}</div>`:""}
-   <div class="body ${/^[0-9\[\(\'"‘“]/.test(a.body[0])?'':'dc'}" id="body">${a.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+   <div class="body ${/^[0-9\[\(\'"‘“]/.test(a.body[0])||LANG==='ja'?'':'dc'}" id="body">${a.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
    ${a0.source?`<div class="src">${u.src} · ${esc(a0.source)}</div>`:""}
    <div class="rowhead"><h3>${u.related}</h3></div>
    <div class="cols">${A.filter(x=>x.id!==a.id).slice(0,3).map(T).map(x=>`<article><a href="a/${x.id}/"><span class="kick">${esc(secName(x.section))}</span><h4 class="hl">${esc(x.title)}</h4></a></article>`).join("")}</div>
