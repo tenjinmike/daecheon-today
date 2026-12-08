@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>대천투데이 | 보령의 오늘을 전합니다</title>
 <meta name="description" content="충남 보령 지역 인터넷신문 대천투데이 — 보령시·대천해수욕장·읍면동 소식">
@@ -208,7 +209,7 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
 <div class="util"><div class="wrap"><div id="today"></div><div class="r"><select id="langSel" class="theme" onchange="setLang(this.value)" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="vi">Tiếng Việt</option></select><a href="mailto:admin@daecheon.co.kr" id="t-tip">제보하기</a><a href="mailto:admin@daecheon.co.kr?subject=광고문의" id="t-adq">광고문의</a><button class="theme" id="themeBtn" onclick="toggleTheme()">☀ 밝은 화면</button></div></div></div>
 <header class="mast wrap">
   <div class="edition"><span id="t-regional">충남 보령 지역 인터넷신문</span><span id="t-reg"></span></div>
-  <a href="#/"><div class="logo" id="t-logo">대천<i>투데이</i></div></a>
+  <a href="/"><div class="logo" id="t-logo">대천<i>투데이</i></div></a>
   <div class="motto" id="t-motto">보령의 오늘을 전합니다</div>
   <div class="double"></div>
 </header>
@@ -221,13 +222,14 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
     <p><b>제호</b> 대천투데이 · <b>등록번호</b> 충남,아00703 · <b>등록일</b> 2026년 11월 25일 · <b>발행일</b> 2026년 12월 5일</p>
     <p><b>발행인·편집인</b> 임성민 · <b>청소년보호책임자</b> 임성민 · <a href="#/policy" style="text-decoration:underline">청소년보호정책</a></p>
     <p><b>발행소</b> 충청남도 보령시 고잠2길 4-9 (신흑동)</p>
+    <p id="visits" style="margin-top:10px;display:none">오늘 방문 <b id="v-today">–</b> · 전체 방문 <b id="v-total">–</b></p>
   </div>
 </div></footer>
 <script src="data/articles.js"></script>
 <script src="data/events.js"></script>
 <script src="data/i18n.js"></script>
 <script>
-const SECTIONS=["전체","보령","충남","생활","농어업","관광","의회","오피니언"];
+const SECTIONS=["전체","보령","충남","대전","스포츠","생활","농어업","관광","의회","오피니언"];
 const A=(window.ARTICLES||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -245,14 +247,14 @@ function applyLang(){
   $("#t-tip").textContent=u.tip;$("#t-regional").textContent=u.regional;$("#t-adq").textContent=u.adq;$("#t-ticker").textContent=u.ticker;$("#t-motto").textContent=u.motto;
   $("#t-logo").innerHTML=LANG==="ja"?"大川<i>トゥデイ</i>":(LANG==="ko"?"대천<i>투데이</i>":"Daecheon<i> Today</i>");
   $("#t-logo").style.fontSize=(LANG==="en"||LANG==="vi")?"":"";
-  $("#langSel").value=LANG; $("#tick").innerHTML=A.map(a=>`<a href="#/a/${a.id}">${esc(T(a).title)}</a>`).join(""); paintBtn();
+  $("#langSel").value=LANG; $("#tick").innerHTML=A.map(a=>`<a href="a/${a.id}/">${esc(T(a).title)}</a>`).join(""); paintBtn();
 }
 function nav(cur){$("#nav").innerHTML=SECTIONS.filter(k=>k==="전체"||A.some(a=>a.section===k)).map(s=>`<a href="#/s/${encodeURIComponent(s)}" class="${s===cur?'on':''}">${esc(secName(s))}</a>`).join("")}
 function visual(a,big){
   if(a.image) return `<img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy">`;
   return `<div class="typo"><div class="sec">${esc(secName(a.section))}</div>${big?`<div class="big">${esc(LANG==="ko"?(a.section==="보령"?"보령의 오늘":a.section==="오피니언"?"발행인 칼럼":a.section+" 소식"):U().name)}</div>`:""}<div class="waves"></div></div>`;
 }
-function side(){const u=U();return `<div class="side"><h5 style="margin-top:0">${u.popular}</h5><ol class="rank">${A.slice(0,5).map(a=>`<li><a href="#/a/${a.id}"><span class="hl">${esc(T(a).title)}</span></a></li>`).join("")}</ol></div>`}
+function side(){const u=U();return `<div class="side"><h5 style="margin-top:0">${u.popular}</h5><ol class="rank">${A.slice(0,5).map(a=>`<li><a href="a/${a.id}/"><span class="hl">${esc(T(a).title)}</span></a></li>`).join("")}</ol></div>`}
 function eventsBlock(){
   const E=window.EVENTS||[]; if(!E.length) return ""; const u=U(); const tr=(window.EVENTS_TR||{})[LANG];
   const todayISO=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
@@ -268,10 +270,10 @@ function home(sec){
   if(!L.length){$("#app").innerHTML=`<div class="front"><div style="grid-column:span 2"><p class="meta" style="padding:40px 0">${u.empty}</p></div><div>${side()}</div></div>`;wx();return}
   const [top,...rest]=L, mid=rest.slice(0,3), more=rest.slice(3);
   let h=`<div class="front">
-   <div><a class="lead" href="#/a/${top.id}"><div class="fig">${visual(top,true)}</div><span class="kick">${esc(secName(top.section))}</span><h2 class="hl">${esc(top.title)}</h2><p class="deck">${esc(top.subtitle)}</p><div class="meta" style="margin-top:10px">${esc(byl(top))} · ${fmt(top.date)}</div></a></div>
-   <div class="stack">${mid.map(a=>`<article><a href="#/a/${a.id}">${a.image?`<img class="thumb" src="${esc(a.image)}" alt="" loading="lazy">`:""}<span class="kick">${esc(secName(a.section))}</span><h3 class="hl">${esc(a.title)}</h3><p>${esc(a.body[0])}</p><span class="meta">${fmt(a.date)}</span></a></article>`).join("")}</div>
+   <div><a class="lead" href="a/${top.id}/"><div class="fig">${visual(top,true)}</div><span class="kick">${esc(secName(top.section))}</span><h2 class="hl">${esc(top.title)}</h2><p class="deck">${esc(top.subtitle)}</p><div class="meta" style="margin-top:10px">${esc(byl(top))} · ${fmt(top.date)}</div></a></div>
+   <div class="stack">${mid.map(a=>`<article><a href="a/${a.id}/">${a.image?`<img class="thumb" src="${esc(a.image)}" alt="" loading="lazy">`:""}<span class="kick">${esc(secName(a.section))}</span><h3 class="hl">${esc(a.title)}</h3><p>${esc(a.body[0])}</p><span class="meta">${fmt(a.date)}</span></a></article>`).join("")}</div>
    <div>${side()}</div></div>`;
-  if(more.length) h+=`<div class="rowhead"><h3>${u.more}</h3></div><div class="cols">${more.map(a=>`<article><a href="#/a/${a.id}"><span class="kick">${esc(secName(a.section))}</span><h4 class="hl">${esc(a.title)}</h4><p>${esc(a.body[0])}</p></a></article>`).join("")}</div>`;
+  if(more.length) h+=`<div class="rowhead"><h3>${u.more}</h3></div><div class="cols">${more.map(a=>`<article><a href="a/${a.id}/"><span class="kick">${esc(secName(a.section))}</span><h4 class="hl">${esc(a.title)}</h4><p>${esc(a.body[0])}</p></a></article>`).join("")}</div>`;
   if(!sec||sec==="전체"||sec==="보령") h+=eventsBlock();
   $("#app").innerHTML=h; wx();
 }
@@ -286,7 +288,7 @@ function view(id){
    <div class="body" id="body">${a.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
    ${a0.source?`<div class="src">${u.src} · ${esc(a0.source)}</div>`:""}
    <div class="rowhead"><h3>${u.related}</h3></div>
-   <div class="cols">${A.filter(x=>x.id!==a.id).slice(0,3).map(T).map(x=>`<article><a href="#/a/${x.id}"><span class="kick">${esc(secName(x.section))}</span><h4 class="hl">${esc(x.title)}</h4></a></article>`).join("")}</div>
+   <div class="cols">${A.filter(x=>x.id!==a.id).slice(0,3).map(T).map(x=>`<article><a href="a/${x.id}/"><span class="kick">${esc(secName(x.section))}</span><h4 class="hl">${esc(x.title)}</h4></a></article>`).join("")}</div>
   </article>${side()}</div>`;
   window.scrollTo(0,0); wx();
 }
@@ -297,10 +299,20 @@ function toggleTheme(){const n=curTheme()==="dark"?"light":"dark";document.docum
 let fz=0;function fs(d){fz=Math.max(-2,Math.min(4,fz+d));document.querySelectorAll("#body p").forEach(p=>p.style.fontSize=(18.5+fz*1.5)+"px")}
 function share(){const d={title:document.title,url:location.href};if(navigator.share)navigator.share(d).catch(()=>{});else copyLink()}
 function copyLink(){navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>alert(U().copied))}
-function route(){const p=(location.hash.slice(1)||"/").split("/");if(p[1]==="a")view(p[2]);else if(p[1]==="s")home(decodeURIComponent(p[2]));else if(p[1]==="policy")policy();else home()}
+function route(){if(window.PAGE_ID&&!location.hash){view(window.PAGE_ID);return}const p=(location.hash.slice(1)||"/").split("/");if(p[1]==="a")view(p[2]);else if(p[1]==="s")home(decodeURIComponent(p[2]));else if(p[1]==="policy")policy();else home()}
 window.addEventListener("hashchange",route); applyLang(); route();
 
 function wx(){}
+
+// 방문자 수 (브라우저당 하루 1회 집계) — counterapi.dev
+(async()=>{try{
+  const NS="daecheon-today",day=new Date(Date.now()+9*3600e3).toISOString().slice(0,10).replaceAll("-","");
+  let seen=null;try{seen=localStorage.getItem("dt-visit")}catch(e){}
+  const act=seen===day?"":"/up"; const g=k=>fetch(`https://api.counterapi.dev/v1/${NS}/${k}${act}`).then(r=>r.json());
+  const [t,d]=await Promise.all([g("total"),g("d"+day)]);
+  try{localStorage.setItem("dt-visit",day)}catch(e){}
+  if(t&&t.count!=null){document.getElementById("v-total").textContent=t.count.toLocaleString();document.getElementById("v-today").textContent=((d&&d.count)||0).toLocaleString();document.getElementById("visits").style.display=""}
+}catch(e){}})();
 </script>
 </body>
 </html>
