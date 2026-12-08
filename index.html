@@ -137,12 +137,13 @@ nav.sec a.on::after{content:"";position:absolute;left:16px;right:16px;bottom:0;h
 
 /* events */
 .events{margin-top:6px}
-.ev-days{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--rule)}
+.ev-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;border-top:1px solid var(--rule)}
 .ev-day{padding:14px 16px 16px;border-left:1px solid var(--rule)}
 .ev-day:first-child{border-left:0;padding-left:0}
 .ev-day h6{margin:0 0 10px;font-family:var(--serif);font-size:15px;display:flex;align-items:baseline;gap:6px}
 .ev-day h6 span{font-family:var(--sans);font-size:12px;color:var(--mute);font-weight:500}
 .ev-day.today h6{color:var(--accent)}
+.ev-day.we h6::after{content:"WEEKEND";font-family:var(--sans);font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--gold);border:1px solid var(--gold);padding:0 5px;margin-left:auto}
 .ev{padding:8px 0;border-bottom:1px dashed var(--rule);font-size:13.5px;line-height:1.45}
 .ev:last-child{border-bottom:0}
 .ev b{display:inline-block;min-width:42px;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
@@ -265,10 +266,10 @@ function side(){const u=U();return `<div class="side">${beachCard()}<h5>${u.popu
 function eventsBlock(){
   const E=window.EVENTS||[]; if(!E.length) return ""; const u=U(); const tr=(window.EVENTS_TR||{})[LANG];
   const todayISO=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
-  const days=[...new Set(E.map(e=>e.d))].filter(d=>d>=todayISO).slice(0,5);
+  const days=[...new Set(E.map(e=>e.d))].filter(d=>d>=todayISO).slice(0,6);
   if(!days.length) return "";
   return `<div class="rowhead"><h3>${u.events}</h3><a href="https://www.brcn.go.kr" target="_blank" rel="noopener">${u.city}</a></div>
-  <div class="events"><div class="ev-days">${days.map(d=>{const dt=new Date(d+"T00:00:00+09:00");return `<div class="ev-day ${d===todayISO?'today':''}"><h6>${u.dayFmt(dt.getMonth()+1,dt.getDate(),u.days[dt.getDay()])}${d===todayISO?' · '+u.today:''}</span></h6>${E.map((e,i)=>[e,i]).filter(([e])=>e.d===d).map(([e,i])=>`<div class="ev ${e.hot?'hot':''}" data-hot="${u.hot}"><b>${e.t}</b>${esc(tr&&tr[i]||e.n)}<small>${esc(e.p)}</small></div>`).join("")}</div>`}).join("")}</div>
+  <div class="events"><div class="ev-days">${days.map(d=>{const dt=new Date(d+"T00:00:00+09:00");const we=[0,6].includes(dt.getDay());return `<div class="ev-day ${d===todayISO?'today':''} ${we?'we':''}"><h6>${u.dayFmt(dt.getMonth()+1,dt.getDate(),u.days[dt.getDay()])}${d===todayISO?' · '+u.today:''}</span></h6>${E.map((e,i)=>[e,i]).filter(([e])=>e.d===d).map(([e,i])=>`<div class="ev ${e.hot?'hot':''}" data-hot="${u.hot}"><b>${e.t}</b>${esc(tr&&tr[i]||e.n)}<small>${esc(e.p)}</small></div>`).join("")}</div>`}).join("")}</div>
   <div class="evsrc">${u.src}: ${esc(window.EVENTS_SOURCE||"")} · ${u.evNote}</div></div>`;
 }
 function home(sec){
