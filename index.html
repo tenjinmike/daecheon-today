@@ -169,7 +169,7 @@ figure{margin:0 0 26px}
 figure img{width:100%;display:block}
 figcaption{font-size:13px;color:var(--mute);padding:8px 0;border-bottom:1px solid var(--rule)}
 .body p{font-size:18.5px;line-height:1.85;margin:0 0 22px;color:var(--body)}
-.body p:first-child::first-letter{font-family:var(--serif);font-weight:900;float:left;font-size:64px;line-height:.9;padding:6px 10px 0 0;color:var(--gold)}
+.body.dc p:first-child::first-letter{font-family:var(--serif);font-weight:900;float:left;font-size:64px;line-height:.9;padding:6px 10px 0 0;color:var(--gold)}
 .src{margin-top:30px;font-size:13px;color:var(--ink2);background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--gold);padding:12px 14px}
 .copy{font-size:12px;color:var(--mute);margin-top:14px}
 
@@ -284,7 +284,7 @@ function view(id){
    <div class="byline"><span><b>${esc(byl(a))}</b> · ${u.input} ${fmt(a.date)}</span><span class="tools"><button onclick="share()">${u.share}</button><button onclick="copyLink()">${u.copy}</button></span></div></header>
    ${a.image?`<figure><img src="${esc(a.image)}" alt="${esc(a.title)}"><figcaption>${esc(a.caption||"")}</figcaption></figure>`:""}
    ${a.mt?`<div class="src" style="margin:0 0 20px">${u.mtNote}</div>`:""}
-   <div class="body" id="body">${a.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+   <div class="body ${/^[0-9\[\(\'"‘“]/.test(a.body[0])?'':'dc'}" id="body">${a.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
    ${a0.source?`<div class="src">${u.src} · ${esc(a0.source)}</div>`:""}
    <div class="rowhead"><h3>${u.related}</h3></div>
    <div class="cols">${A.filter(x=>x.id!==a.id).slice(0,3).map(T).map(x=>`<article><a href="a/${x.id}/"><span class="kick">${esc(secName(x.section))}</span><h4 class="hl">${esc(x.title)}</h4></a></article>`).join("")}</div>
@@ -296,8 +296,11 @@ function curTheme(){return document.documentElement.getAttribute("data-theme")||
 function paintBtn(){const b=document.getElementById("themeBtn");if(b)b.textContent=curTheme()==="dark"?U().light:U().dark}
 function toggleTheme(){const n=curTheme()==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",n);try{localStorage.setItem("dt-theme",n)}catch(e){}paintBtn()}
 let fz=0;function fs(d){fz=Math.max(-2,Math.min(4,fz+d));document.querySelectorAll("#body p").forEach(p=>p.style.fontSize=(18.5+fz*1.5)+"px")}
+function toast(t){let e=document.getElementById("toast");if(!e){e=document.createElement("div");e.id="toast";e.style.cssText="position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:#111;color:#fff;border:1px solid #444;padding:10px 18px;border-radius:24px;font-size:14px;z-index:99;transition:opacity .3s";document.body.appendChild(e)}e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,1800)}
+function copyLink(){const u=location.href,ok=()=>toast(U().copied);
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(ok,()=>legacyCopy(u,ok))}else legacyCopy(u,ok)}
+function legacyCopy(u,ok){const t=document.createElement("textarea");t.value=u;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();let d=false;try{d=document.execCommand("copy")}catch(e){}t.remove();d?ok():prompt("",u)}
 function share(){const d={title:document.title,url:location.href};if(navigator.share)navigator.share(d).catch(()=>{});else copyLink()}
-function copyLink(){navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>alert(U().copied))}
 function route(){if(window.PAGE_ID&&!location.hash){view(window.PAGE_ID);return}const p=(location.hash.slice(1)||"/").split("/");if(p[1]==="a")view(p[2]);else if(p[1]==="s")home(decodeURIComponent(p[2]));else if(p[1]==="policy")policy();else home()}
 window.addEventListener("hashchange",route); applyLang(); route();
 
