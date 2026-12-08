@@ -205,7 +205,7 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
 </style>
 </head>
 <body>
-<div class="util"><div class="wrap"><div id="today"></div><div class="r"><span><b id="u-t">–</b></span><select id="langSel" class="theme" onchange="setLang(this.value)" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="vi">Tiếng Việt</option></select><a href="mailto:admin@daecheon.co.kr" id="t-tip">제보하기</a><a href="mailto:admin@daecheon.co.kr?subject=광고문의" id="t-adq">광고문의</a><button class="theme" id="themeBtn" onclick="toggleTheme()">☀ 밝은 화면</button></div></div></div>
+<div class="util"><div class="wrap"><div id="today"></div><div class="r"><select id="langSel" class="theme" onchange="setLang(this.value)" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="vi">Tiếng Việt</option></select><a href="mailto:admin@daecheon.co.kr" id="t-tip">제보하기</a><a href="mailto:admin@daecheon.co.kr?subject=광고문의" id="t-adq">광고문의</a><button class="theme" id="themeBtn" onclick="toggleTheme()">☀ 밝은 화면</button></div></div></div>
 <header class="mast wrap">
   <div class="edition"><span id="t-regional">충남 보령 지역 인터넷신문</span><span id="t-reg"></span></div>
   <a href="#/"><div class="logo" id="t-logo">대천<i>투데이</i></div></a>
@@ -221,7 +221,6 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
     <p><b>제호</b> 대천투데이 · <b>등록번호</b> 충남,아00703 · <b>등록일</b> 2026년 11월 25일 · <b>발행일</b> 2026년 12월 5일</p>
     <p><b>발행인·편집인</b> 임성민 · <b>청소년보호책임자</b> 임성민 · <a href="#/policy" style="text-decoration:underline">청소년보호정책</a></p>
     <p><b>발행소</b> 충청남도 보령시 고잠2길 4-9 (신흑동)</p>
-    <p style="opacity:.55;margin-top:10px">날씨·바다 정보 Open-Meteo (CC BY 4.0)</p>
   </div>
 </div></footer>
 <script src="data/articles.js"></script>
@@ -233,7 +232,7 @@ const A=(window.ARTICLES||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=d=>d.replaceAll("-",".");
-let LANG="ko"; try{const q=new URLSearchParams(location.search).get("lang");LANG=q||localStorage.getItem("dt-lang")||((navigator.language||"ko").slice(0,2));}catch(e){}
+let LANG="ko"; try{const q=new URLSearchParams(location.search).get("lang");LANG=q||localStorage.getItem("dt-lang")||"ko";}catch(e){}
 if(!UI[LANG]) LANG="ko";
 const U=()=>UI[LANG];
 const secName=k=>U().sections[SECTIONS.indexOf(k)]??k;
@@ -243,27 +242,17 @@ function setLang(l){LANG=l;try{localStorage.setItem("dt-lang",l)}catch(e){}apply
 function applyLang(){
   const u=U(); document.documentElement.lang=LANG;
   $("#today").textContent=new Date().toLocaleDateString(u.locale,{year:"numeric",month:"long",day:"numeric",weekday:"long"});
-  $("#t-tip").textContent=u.tip;$("#t-adq").textContent=u.adq;$("#t-regional").textContent=u.regional;$("#t-ticker").textContent=u.ticker;$("#t-motto").textContent=u.motto;
+  $("#t-tip").textContent=u.tip;$("#t-regional").textContent=u.regional;$("#t-adq").textContent=u.adq;$("#t-ticker").textContent=u.ticker;$("#t-motto").textContent=u.motto;
   $("#t-logo").innerHTML=LANG==="ja"?"大川<i>トゥデイ</i>":(LANG==="ko"?"대천<i>투데이</i>":"Daecheon<i> Today</i>");
   $("#t-logo").style.fontSize=(LANG==="en"||LANG==="vi")?"":"";
   $("#langSel").value=LANG; $("#tick").innerHTML=A.map(a=>`<a href="#/a/${a.id}">${esc(T(a).title)}</a>`).join(""); paintBtn();
 }
-function nav(cur){$("#nav").innerHTML=SECTIONS.map(s=>`<a href="#/s/${encodeURIComponent(s)}" class="${s===cur?'on':''}">${esc(secName(s))}</a>`).join("")}
+function nav(cur){$("#nav").innerHTML=SECTIONS.filter(k=>k==="전체"||A.some(a=>a.section===k)).map(s=>`<a href="#/s/${encodeURIComponent(s)}" class="${s===cur?'on':''}">${esc(secName(s))}</a>`).join("")}
 function visual(a,big){
   if(a.image) return `<img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy">`;
   return `<div class="typo"><div class="sec">${esc(secName(a.section))}</div>${big?`<div class="big">${esc(LANG==="ko"?(a.section==="보령"?"보령의 오늘":a.section==="오피니언"?"발행인 칼럼":a.section+" 소식"):U().name)}</div>`:""}<div class="waves"></div></div>`;
 }
-function beachCard(){const u=U();return `<section class="beach"><h4>${u.beach} <span class="live">LIVE</span></h4><div class="sub">${u.beachSub}</div>
-<div class="bgrid">
-<div><small>${u.temp}</small><strong id="b-t">–</strong><em id="b-w"></em></div>
-<div><small>${u.wave}</small><strong id="b-wave">–</strong></div>
-<div><small>${u.sst}</small><strong id="b-sst">–</strong></div>
-<div><small>${u.wind}</small><strong id="b-wind">–</strong></div>
-<div><small>${u.pm}</small><strong id="b-pm">–</strong></div>
-<div><small>${u.sunset}</small><strong id="b-sun">–</strong></div>
-</div>
-<div class="links"><a href="https://www.khoa.go.kr" target="_blank" rel="noopener">KHOA</a><a href="https://www.weather.go.kr" target="_blank" rel="noopener">KMA</a></div></section>`}
-function side(){const u=U();return `<div class="side">${beachCard()}<h5>${u.popular}</h5><ol class="rank">${A.slice(0,5).map(a=>`<li><a href="#/a/${a.id}"><span class="hl">${esc(T(a).title)}</span></a></li>`).join("")}</ol><div class="ad"><b>${u.adBox}</b>${u.adBoxSub}<br>admin@daecheon.co.kr</div></div>`}
+function side(){const u=U();return `<div class="side"><h5 style="margin-top:0">${u.popular}</h5><ol class="rank">${A.slice(0,5).map(a=>`<li><a href="#/a/${a.id}"><span class="hl">${esc(T(a).title)}</span></a></li>`).join("")}</ol></div>`}
 function eventsBlock(){
   const E=window.EVENTS||[]; if(!E.length) return ""; const u=U(); const tr=(window.EVENTS_TR||{})[LANG];
   const todayISO=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
@@ -284,7 +273,6 @@ function home(sec){
    <div>${side()}</div></div>`;
   if(more.length) h+=`<div class="rowhead"><h3>${u.more}</h3></div><div class="cols">${more.map(a=>`<article><a href="#/a/${a.id}"><span class="kick">${esc(secName(a.section))}</span><h4 class="hl">${esc(a.title)}</h4><p>${esc(a.body[0])}</p></a></article>`).join("")}</div>`;
   if(!sec||sec==="전체"||sec==="보령") h+=eventsBlock();
-  h+=`<div class="bigad"><b>${u.bigAd}</b>${u.bigAdSub} admin@daecheon.co.kr</div>`;
   $("#app").innerHTML=h; wx();
 }
 function view(id){
@@ -292,12 +280,11 @@ function view(id){
   const a=T(a0),u=U(); nav(a.section); document.title=a.title+" | "+u.name;
   $("#app").innerHTML=`<div class="art"><article lang="${LANG}">
    <header><span class="kick">${esc(secName(a.section))}</span><h1>${esc(a.title)}</h1>${a.subtitle?`<p class="deck">${esc(a.subtitle)}</p>`:""}
-   <div class="byline"><span><b>${esc(byl(a))}</b> · ${u.input} ${fmt(a.date)}</span><span class="tools"><button onclick="share()">${u.share}</button><button onclick="copyLink()">${u.copy}</button><button onclick="fs(1)">A+</button><button onclick="fs(-1)">A−</button></span></div></header>
+   <div class="byline"><span><b>${esc(byl(a))}</b> · ${u.input} ${fmt(a.date)}</span><span class="tools"><button onclick="share()">${u.share}</button><button onclick="copyLink()">${u.copy}</button></span></div></header>
    ${a.image?`<figure><img src="${esc(a.image)}" alt="${esc(a.title)}"><figcaption>${esc(a.caption||"")}</figcaption></figure>`:""}
    ${a.mt?`<div class="src" style="margin:0 0 20px">${u.mtNote}</div>`:""}
    <div class="body" id="body">${a.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
    ${a0.source?`<div class="src">${u.src} · ${esc(a0.source)}</div>`:""}
-   <p class="copy">ⓒ ${u.name}</p>
    <div class="rowhead"><h3>${u.related}</h3></div>
    <div class="cols">${A.filter(x=>x.id!==a.id).slice(0,3).map(T).map(x=>`<article><a href="#/a/${x.id}"><span class="kick">${esc(secName(x.section))}</span><h4 class="hl">${esc(x.title)}</h4></a></article>`).join("")}</div>
   </article>${side()}</div>`;
@@ -313,29 +300,7 @@ function copyLink(){navigator.clipboard&&navigator.clipboard.writeText(location.
 function route(){const p=(location.hash.slice(1)||"/").split("/");if(p[1]==="a")view(p[2]);else if(p[1]==="s")home(decodeURIComponent(p[2]));else if(p[1]==="policy")policy();else home()}
 window.addEventListener("hashchange",route); applyLang(); route();
 
-// 무료 공공 데이터 (키 불필요) — Open-Meteo: 대천해수욕장 좌표
-const LAT=36.316,LON=126.512;
-let W=null,WT=0;
-async function wx(){
-  const set=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};
-  try{
-    if(!W||Date.now()-WT>300000){
-      const j=u=>fetch(u).then(r=>r.json()).catch(()=>null);
-      const [w,m,q]=await Promise.all([
-        j(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m&daily=sunset&timezone=Asia%2FSeoul&wind_speed_unit=ms&forecast_days=1`),
-        j(`https://marine-api.open-meteo.com/v1/marine?latitude=36.30&longitude=126.48&current=wave_height,sea_surface_temperature&timezone=Asia%2FSeoul`),
-        j(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${LAT}&longitude=${LON}&current=pm10&timezone=Asia%2FSeoul`)]);
-      W={w,m,q};WT=Date.now();
-    }
-    const {w,m,q}=W,u=U();
-    if(w&&w.current){const t=Math.round(w.current.temperature_2m)+"°",c=u.wc[w.current.weather_code]||"";set("b-t",t);set("u-t",(LANG==="ko"?"보령 ":"Boryeong ")+t+" "+c);set("b-w",c);
-      set("b-wind",`${u.dir[Math.round(w.current.wind_direction_10m/45)%8]} ${w.current.wind_speed_10m.toFixed(1)}m/s`);
-      if(w.daily&&w.daily.sunset) set("b-sun",w.daily.sunset[0].slice(11,16));}
-    if(m&&m.current){if(m.current.wave_height!=null)set("b-wave",m.current.wave_height.toFixed(1)+"m");if(m.current.sea_surface_temperature!=null)set("b-sst",m.current.sea_surface_temperature.toFixed(1)+"°");}
-    if(q&&q.current&&q.current.pm10!=null){const v=Math.round(q.current.pm10);set("b-pm",v+" "+u.pmLv[v<=30?0:v<=80?1:v<=150?2:3]);}
-  }catch(e){}
-}
-setInterval(()=>{W=null;wx()},300000);
+function wx(){}
 </script>
 </body>
 </html>
