@@ -178,6 +178,7 @@ html[lang="vi"] .lead h2,html[lang="vi"] .art h1{line-height:1.38}
 html[lang="ja"] .lead h2,html[lang="ja"] .art h1{letter-spacing:-.01em}
 html[lang="en"] .motto,html[lang="vi"] .motto{letter-spacing:.18em}
 html[lang="en"] .body p,html[lang="vi"] .body p{line-height:1.75}
+@media (max-width:420px){#t-tip{display:none}}
 @media (max-width:720px){html[lang="en"] .logo,html[lang="vi"] .logo{font-size:38px}}
 
 /* footer */
@@ -206,7 +207,15 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
   .art h1{font-size:28px}
   .body p{font-size:17px}
   footer .wrap{grid-template-columns:1fr}
-  .util .r span{display:none}
+  .util{font-size:12px}
+  .util .wrap{height:auto;min-height:36px;padding-top:5px;padding-bottom:5px;gap:10px}
+  #today{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .util .r{flex:none;gap:10px;align-items:center}
+  .util .r a,.util .theme{white-space:nowrap}
+  #t-adq{display:none}
+  .mast{padding-top:14px}
+  .logo{margin-top:12px}
+  .motto{letter-spacing:.2em;margin-bottom:14px}
   nav.sec .wrap{justify-content:flex-start}
 }
 </style>
@@ -252,12 +261,12 @@ function loadFont(){const u=FONTS[LANG];if(!u||document.querySelector(`link[href
 function applyLang(){
   loadFont();
   const u=U(); document.documentElement.lang=LANG;
-  $("#today").textContent=new Date().toLocaleDateString(u.locale,{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+  const sm=innerWidth<=720;$("#today").textContent=new Date().toLocaleDateString(u.locale,{year:innerWidth<=360?undefined:"numeric",month:sm?"short":"long",day:"numeric",weekday:sm?"short":"long"});
   $("#t-tip").textContent=u.tip;$("#t-regional").textContent=u.regional;$("#t-adq").textContent=u.adq;$("#t-ticker").textContent=u.ticker;$("#t-motto").textContent=u.motto;
   $("#t-logo").innerHTML=LANG==="ja"?"大川<i>トゥデイ</i>":(LANG==="ko"?"대천<i>투데이</i>":"Daecheon<i> Today</i>");
   $("#langSel").value=LANG; $("#tick").innerHTML=A.map(a=>`<a href="a/${a.id}/">${esc(T(a).title)}</a>`).join(""); paintBtn();
 }
-function nav(cur){$("#nav").innerHTML=SECTIONS.filter(k=>k==="전체"||A.some(a=>a.section===k)).map(s=>`<a href="#/s/${encodeURIComponent(s)}" class="${s===cur?'on':''}">${esc(secName(s))}</a>`).join("")}
+function nav(cur){$("#nav").innerHTML=SECTIONS.filter(k=>k==="전체"||A.some(a=>a.section===k)).map(s=>`<a href="#/s/${encodeURIComponent(s)}" class="${s===cur?'on':''}">${esc(secName(s))}</a>`).join("");const on=document.querySelector("#nav a.on"),w=$("#nav");if(on&&w.scrollWidth>w.clientWidth)w.scrollLeft=on.offsetLeft-w.offsetLeft-(w.clientWidth-on.offsetWidth)/2}
 const PAL={"보령":["#8fd3f4","#dff6ff","#2bb3c0","#12849a","#fff3c4","#ffe9a8"],"오피니언":["#ffb88c","#ffe3c2","#ee8a6b","#c4566a","#fff0d0","#f6d7a8"],"스포츠":["#ffd27f","#fff3d6","#ff9d5c","#e76f51","#fffbe8","#f8e3b0"],"충남":["#9bd4ff","#e6f5ff","#4aa3df","#2b78b8","#fff6cf","#f5e6b3"],"생활":["#c3e8a8","#f1fbe6","#6cc08b","#3f9a6e","#fffbe0","#f1e8bf"],"농어업":["#bfe6a0","#f3fbe4","#5fb49c","#35877a","#fff8d0","#efe2b0"]};
 function scene(sec){const c=PAL[sec]||PAL["보령"],id="g"+SECTIONS.indexOf(sec);
 return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>
