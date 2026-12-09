@@ -12,7 +12,7 @@
 
 ## 기사 객체 형식
 ```js
-{ id:"YYYYMMDD-slug", date:"YYYY-MM-DD", section:"보령|충남|스포츠|생활|농어업|관광|의회|오피니언",
+{ id:"YYYYMMDD-slug", date:"YYYY-MM-DD", section:"보령|충남|스포츠|생활|관광|의회|오피니언",
   type:"자체|보도자료|전재", title:"", subtitle:"", byline:"대천투데이 편집국",
   source:"○○ 보도자료(YYYY.M.D) 재구성", image:"img/..", caption:"... (사진=○○ 제공)", body:["문단", ...] }
 ```
