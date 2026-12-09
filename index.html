@@ -238,7 +238,7 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
 <script src="data/events.js"></script>
 <script src="data/i18n.js"></script>
 <script>
-const SECTIONS=["전체","보령","충남","스포츠","생활","관광","의회","오피니언"];
+const SECTIONS=["전체","보령","관광","충남","스포츠","생활","의회","오피니언"];
 const A=(window.ARTICLES||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
