@@ -1,0 +1,14 @@
+name: 날씨 키 Supabase로 옮기기(1회용)
+on:
+  workflow_dispatch:
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          K="sb_publishable_iiNpsp2Q42EotzrtGimKkA_FCx1JS1Y"
+          jq -n --arg k "$DATA_GO_KR_KEY" '{k:$k}' | curl -sS -w '\n%{http_code}\n' -X POST \
+            "https://ysschpytcefrsthbbuvg.supabase.co/rest/v1/rpc/set_weather_key" \
+            -H "apikey: $K" -H "Authorization: Bearer $K" -H "Content-Type: application/json" --data-binary @-
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}

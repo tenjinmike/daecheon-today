@@ -335,7 +335,7 @@ window.addEventListener("hashchange",route); applyLang(); route();
 
 
 
-// 대천해수욕장 날씨 — data/weather.json (GitHub Actions가 1시간마다 기상청·에어코리아에서 받아옴)
+// 대천해수욕장 날씨 — Supabase get_weather(30분마다 직접 수집), 없으면 data/weather.json(GitHub Actions). 더 최신 쪽을 씀
 let WX=null;
 const WXT={ko:{t:"대천해수욕장 지금",h:"습도",w:"바람",p:"미세먼지",p2:"초미세먼지",src:"기상청·한국환경공단",at:"기준",dir:["북","북동","동","남동","남","남서","서","북서"],pty:["","비","비/눈","눈","","빗방울","빗방울/눈날림","눈날림"],lv:["좋음","보통","나쁨","매우나쁨"]},
  en:{t:"Daecheon Beach now",h:"Humidity",w:"Wind",p:"PM10",p2:"PM2.5",src:"KMA · Korea Environment Corp.",at:"as of",dir:["N","NE","E","SE","S","SW","W","NW"],pty:["","Rain","Rain/Snow","Snow","","Drizzle","Sleet","Flurries"],lv:["Good","Moderate","Bad","Very bad"]},
@@ -348,7 +348,9 @@ function paintWx(){const el=document.querySelector(".wxslot");if(!el||!WX)return
   <dl><div><dt>${t.w}</dt><dd>${w.wind!=null?t.dir[Math.round(w.windDir/45)%8]+" "+w.wind.toFixed(1)+"m/s":"–"}</dd></div><div><dt>${t.h}</dt><dd>${w.humidity!=null?Math.round(w.humidity)+"%":"–"}</dd></div>
   <div><dt>${t.p}</dt><dd>${lv(w.pm10,30,80,150)}</dd></div><div><dt>${t.p2}</dt><dd>${lv(w.pm25,15,35,75)}</dd></div></dl>
   <small>${t.src} · ${w.updated.slice(11,16)} ${t.at}</small></section>`}
-fetch("data/weather.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{WX=j;paintWx()}).catch(()=>{});
+{const K="sb_publishable_iiNpsp2Q42EotzrtGimKkA_FCx1JS1Y",t=j=>j&&j.updated?new Date(j.updated).getTime():0,use=j=>{if(t(j)>t(WX)){WX=j;paintWx()}};
+fetch("https://ysschpytcefrsthbbuvg.supabase.co/rest/v1/rpc/get_weather",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:"{}"}).then(r=>r.ok?r.json():null).then(use).catch(()=>{});
+fetch("data/weather.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(use).catch(()=>{});}
 new MutationObserver(()=>{const el=document.querySelector(".wxslot");if(el&&!el.firstChild&&WX)paintWx()}).observe(document.getElementById("app"),{childList:true});
 
 // 방문자 수 (브라우저당 하루 1회 집계) — Supabase 공개용 키(읽기·집계 함수만 허용)
