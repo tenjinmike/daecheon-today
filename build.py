@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """기사별 정적 페이지(a/<id>/index.html)·sitemap.xml·robots.txt 생성. 기사 추가 후 반드시 실행: python3 build.py"""
 import json, subprocess, html, os, shutil, re
-BASE = "http://daecheon.co.kr"   # https 적용(Enforce HTTPS) 후 https:// 로 바꿀 것
+BASE = "https://daecheon.co.kr"
 js = "const window={};" + open("data/articles.js", encoding="utf-8").read() + ";console.log(JSON.stringify(window.ARTICLES))"
 arts = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
 tpl = open("index.html", encoding="utf-8").read()
