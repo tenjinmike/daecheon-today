@@ -252,10 +252,11 @@ function T(a){if(LANG==="ko")return a;const t=(window.TR[a.id]||{})[LANG];return
 function setLang(l){LANG=l;try{localStorage.setItem("dt-lang",l)}catch(e){}applyLang();route()}
 const FONTS={ja:"https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Serif+JP:wght@500;700;900&display=swap",en:"https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;800&family=Noto+Serif:wght@500;700;900&display=swap"};FONTS.vi=FONTS.en;
 function loadFont(){const u=FONTS[LANG];if(!u||document.querySelector(`link[href="${u}"]`))return;const l=document.createElement("link");l.rel="stylesheet";l.href=u;document.head.appendChild(l)}
+function setToday(){const u=U(),sm=innerWidth<=720;$("#today").textContent=new Date().toLocaleDateString(u.locale,{year:innerWidth<=360?undefined:"numeric",month:sm?"short":"long",day:"numeric",weekday:sm?"short":"long"})}
 function applyLang(){
   loadFont();
   const u=U(); document.documentElement.lang=LANG;
-  const sm=innerWidth<=720;$("#today").textContent=new Date().toLocaleDateString(u.locale,{year:innerWidth<=360?undefined:"numeric",month:sm?"short":"long",day:"numeric",weekday:sm?"short":"long"});
+  setToday();
   $("#t-tip").textContent=u.tip;$("#t-regional").textContent=u.regional;$("#t-adq").textContent=u.adq;$("#t-ticker").textContent=u.ticker;$("#t-motto").textContent=u.motto;
   $("#t-logo").innerHTML=LANG==="ja"?"大川<i>トゥデイ</i>":(LANG==="ko"?"대천<i>투데이</i>":"Daecheon<i> Today</i>");
   $("#langSel").value=LANG; $("#tick").innerHTML=A.map(a=>`<a href="a/${a.id}/">${esc(T(a).title)}</a>`).join(""); paintBtn();
@@ -341,10 +342,12 @@ function paintWx(){const el=document.querySelector(".wxslot");if(!el||!WX)return
   el.innerHTML=`<section class="wxc"><h4>${t.t}</h4><div class="now"><strong>${w.temp!=null?Math.round(w.temp)+"°":"–"}</strong><span>${t.pty[w.pty||0]||""}</span></div>
   <dl><div><dt>${t.w}</dt><dd>${w.wind!=null?t.dir[Math.round(w.windDir/45)%8]+" "+w.wind.toFixed(1)+"m/s":"–"}</dd></div><div><dt>${t.h}</dt><dd>${w.humidity!=null?Math.round(w.humidity)+"%":"–"}</dd></div>
   <div><dt>${t.p}</dt><dd>${lv(w.pm10,30,80,150)}</dd></div><div><dt>${t.p2}</dt><dd>${lv(w.pm25,15,35,75)}</dd></div></dl>
-  <small>${t.src} · ${w.updated.slice(11,16)} ${t.at}</small></section>`}
+  <small>${t.src} · ${+w.updated.slice(5,7)}.${+w.updated.slice(8,10)} ${w.updated.slice(11,16)} ${t.at}</small></section>`}
 {const K="sb_publishable_iiNpsp2Q42EotzrtGimKkA_FCx1JS1Y",t=j=>j&&j.updated?new Date(j.updated).getTime():0,use=j=>{if(t(j)>t(WX)){WX=j;paintWx()}};
-fetch("https://ysschpytcefrsthbbuvg.supabase.co/rest/v1/rpc/get_weather",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:"{}"}).then(r=>r.ok?r.json():null).then(use).catch(()=>{});
-fetch("data/weather.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(use).catch(()=>{});}
+const loadWx=()=>{fetch("https://ysschpytcefrsthbbuvg.supabase.co/rest/v1/rpc/get_weather",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:"{}"}).then(r=>r.ok?r.json():null).then(use).catch(()=>{});
+fetch("data/weather.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(use).catch(()=>{})};
+loadWx(); setInterval(loadWx,10*60e3);  // 열어 둔 화면도 10분마다 새 날씨
+let DAY=new Date().toDateString(); setInterval(()=>{const d=new Date().toDateString();if(d!==DAY){DAY=d;setToday();route();loadWx()}},30e3);}  // 자정 지나면 날짜·행사 바로 바꿈
 new MutationObserver(()=>{const el=document.querySelector(".wxslot");if(el&&!el.firstChild&&WX)paintWx()}).observe(document.getElementById("app"),{childList:true});
 
 // 방문자 수 (브라우저당 하루 1회 집계) — Supabase 공개용 키(읽기·집계 함수만 허용)
