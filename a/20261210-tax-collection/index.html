@@ -229,7 +229,7 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
 </header>
 <nav class="sec"><div class="wrap" id="nav"></div></nav>
 <div class="ticker"><div class="wrap"><span class="lbl" id="t-ticker">주요뉴스</span><div class="run"><span id="tick"></span></div></div></div>
-<main class="wrap" id="app"><article><h1>보령시, 충남 15개 시군 체납 징수평가 &#x27;최우수&#x27;</h1><p>고액·상습 체납엔 압류·공매·번호판 영치…생계형 체납자는 복지 연계</p><p>보령시가 충남도가 도내 15개 시군을 대상으로 벌인 2026년 지방세 체납액 징수 종합평가에서 &#x27;최우수&#x27; 기관으로 뽑혔다고 10일 밝혔다.</p><p>평가는 징수 실적, 징수 노력, 세정 협력 등 3개 분야 21개 지표로 이뤄졌다. 시는 지표 전반에서 고르게 좋은 점수를 받았다.</p><p>시는 고액·상습 체납자에 대해 숨긴 재산을 추적하고 압류·공매, 자동차 번호판 영치, 명단 공개 같은 체납처분과 행정제재를 집행했다.</p><p>아울러 지방세입 체납관리단을 운영해 현장 실태조사와 맞춤형 납부 상담을 하고, 생계형 체납자는 복지 지원과 연계했다. 시는 엄정한 징수와 취약계층 배려를 함께 한 점이 좋은 평가로 이어졌다고 설명했다.</p><p>이수민 세무과장은 원칙 있는 체납처분과 세심한 납세 지원을 함께 추진한 결과라며, 앞으로도 성실 납세자가 존중받도록 체납 관리를 이어 가겠다고 말했다.</p><p>출처: 보령시 보도자료(2026.12.10) 재구성</p><p>AI 활용 고지: 이 기사는 생성형 AI(Claude)를 활용해 작성했으며, 최종 책임은 대천투데이 발행인·편집인에게 있습니다.</p></article></main>
+<main class="wrap" id="app"><article><h1>보령시, 충남 15개 시군 체납 징수평가 &#x27;최우수&#x27;</h1><p>고액·상습 체납엔 압류·공매·번호판 영치…생계형 체납자는 복지 연계</p><p>보령시가 충남도가 도내 15개 시군을 대상으로 벌인 2026년 지방세 체납액 징수 종합평가에서 &#x27;최우수&#x27; 기관으로 뽑혔다고 10일 밝혔다.</p><p>평가는 징수 실적, 징수 노력, 세정 협력 등 3개 분야 21개 지표로 이뤄졌다. 시는 지표 전반에서 고르게 좋은 점수를 받았다.</p><p>시는 고액·상습 체납자에 대해 숨긴 재산을 추적하고 압류·공매, 자동차 번호판 영치, 명단 공개 같은 체납처분과 행정제재를 집행했다.</p><p>아울러 지방세입 체납관리단을 운영해 현장 실태조사와 맞춤형 납부 상담을 하고, 생계형 체납자는 복지 지원과 연계했다. 시는 엄정한 징수와 취약계층 배려를 함께 한 점이 좋은 평가로 이어졌다고 설명했다.</p><p>이수민 세무과장은 원칙 있는 체납처분과 세심한 납세 지원을 함께 추진한 결과라며, 앞으로도 성실 납세자가 존중받도록 체납 관리를 이어 가겠다고 말했다.</p><p>출처: 보령시 보도자료(2026.12.10) 재구성</p><p>AI 활용 고지: 이 기사는 생성형 AI의 도움을 받아 작성했으며, 최종 책임은 대천투데이 발행인·편집인에게 있습니다.</p></article></main>
 <footer><div class="wrap">
   <div><div class="flogo">대천<i>투데이</i></div></div>
   <div>
@@ -240,9 +240,9 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
     <p id="visits" style="margin-top:10px;display:none">오늘 방문 <b id="v-today">–</b> · 전체 방문 <b id="v-total">–</b></p>
   </div>
 </div></footer>
-<script src="data/articles.js?v=1796890494"></script>
-<script src="data/events.js?v=1796890494"></script>
-<script src="data/i18n.js?v=1796890494"></script>
+<script src="data/articles.js?v=1796890749"></script>
+<script src="data/events.js?v=1796890749"></script>
+<script src="data/i18n.js?v=1796890749"></script>
 <script>
 const SECTIONS=["전체","보령","관광","충남","스포츠","생활","의회","오피니언"];
 const A=(window.ARTICLES||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
@@ -316,7 +316,7 @@ function view(id){
    ${a.mt?`<div class="src" style="margin:0 0 20px">${u.mtNote}</div>`:""}
    <div class="body ${/^[0-9\[\(\'"‘“]/.test(a.body[0])||LANG==='ja'?'':'dc'}" id="body">${a.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
    ${a0.source?`<div class="src">${u.src} · ${esc(a0.source)}</div>`:""}
-   ${a0.ai===false?"":`<div class="src ainote">${esc(a0.source?u.aiNote:u.aiNoteOp)} <a href="#/ai" style="text-decoration:underline">${esc(u.ai)}</a></div>`}
+   ${a0.ai===false?"":`<div class="src ainote">${esc(a0.section==="오피니언"?u.aiNoteOp:u.aiNote)} <a href="#/ai" style="text-decoration:underline">${esc(u.ai)}</a></div>`}
    <div class="rowhead"><h3>${u.related}</h3></div>
    <div class="cols">${A.filter(x=>x.id!==a.id).slice(0,3).map(T).map(x=>`<article><a href="a/${x.id}/"><span class="kick">${esc(secName(x.section))}</span><h4 class="hl">${esc(x.title)}</h4></a></article>`).join("")}</div>
   </article>${side()}</div>`;

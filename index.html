@@ -236,9 +236,9 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
     <p id="visits" style="margin-top:10px;display:none">오늘 방문 <b id="v-today">–</b> · 전체 방문 <b id="v-total">–</b></p>
   </div>
 </div></footer>
-<script src="data/articles.js?v=1796890494"></script>
-<script src="data/events.js?v=1796890494"></script>
-<script src="data/i18n.js?v=1796890494"></script>
+<script src="data/articles.js?v=1796890749"></script>
+<script src="data/events.js?v=1796890749"></script>
+<script src="data/i18n.js?v=1796890749"></script>
 <script>
 const SECTIONS=["전체","보령","관광","충남","스포츠","생활","의회","오피니언"];
 const A=(window.ARTICLES||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
@@ -312,7 +312,7 @@ function view(id){
    ${a.mt?`<div class="src" style="margin:0 0 20px">${u.mtNote}</div>`:""}
    <div class="body ${/^[0-9\[\(\'"‘“]/.test(a.body[0])||LANG==='ja'?'':'dc'}" id="body">${a.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
    ${a0.source?`<div class="src">${u.src} · ${esc(a0.source)}</div>`:""}
-   ${a0.ai===false?"":`<div class="src ainote">${esc(a0.source?u.aiNote:u.aiNoteOp)} <a href="#/ai" style="text-decoration:underline">${esc(u.ai)}</a></div>`}
+   ${a0.ai===false?"":`<div class="src ainote">${esc(a0.section==="오피니언"?u.aiNoteOp:u.aiNote)} <a href="#/ai" style="text-decoration:underline">${esc(u.ai)}</a></div>`}
    <div class="rowhead"><h3>${u.related}</h3></div>
    <div class="cols">${A.filter(x=>x.id!==a.id).slice(0,3).map(T).map(x=>`<article><a href="a/${x.id}/"><span class="kick">${esc(secName(x.section))}</span><h4 class="hl">${esc(x.title)}</h4></a></article>`).join("")}</div>
   </article>${side()}</div>`;

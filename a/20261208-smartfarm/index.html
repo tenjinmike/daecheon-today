@@ -230,7 +230,7 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
 </header>
 <nav class="sec"><div class="wrap" id="nav"></div></nav>
 <div class="ticker"><div class="wrap"><span class="lbl" id="t-ticker">주요뉴스</span><div class="run"><span id="tick"></span></div></div></div>
-<main class="wrap" id="app"><article><h1>스마트팜 창업 꿈꾸는 청년농 80명, 농지·자금·인허가 실무 배워</h1><p>충남농업기술원 &#x27;스마트팜사관학교 창업 네트워킹 교육&#x27;</p><p>스마트팜 창업을 준비하는 청년들이 농지 구하는 법부터 대출 심사까지 창업 실무를 한자리에서 배웠다.</p><p>충남도 농업기술원은 8일 기술원 교육관에서 스마트팜사관학교 교육생과 창업 희망 청년 80여 명을 대상으로 &#x27;스마트팜사관학교 창업 네트워킹 교육&#x27;을 열었다.</p><p>교육은 재배 기술보다 창업 현장에서 막히기 쉬운 부분에 초점을 맞췄다. 한국농어촌공사와 농협 창업농지원센터 전문가가 비축농지 임대형 스마트팜, 정책자금 융자와 대출 심사, 시설 설치 인허가 절차를 안내했다.</p><p>아산 교육생의 딸기 가공·유통 사례와 예산 졸업생의 쪽파 창업 사례도 소개돼 참가자들이 다양한 영농 모델을 비교해 볼 수 있었다.</p><p>도 농업기술원은 스마트팜 창업은 초기 투자비가 큰 만큼 충분한 영농 경험과 준비가 필요하다며 맞춤형 교육과 창업 연계 지원을 이어가겠다고 밝혔다.</p><p>출처: 충청남도 농업기술원 보도자료(2026.12.8) 재구성</p><p>AI 활용 고지: 이 기사는 생성형 AI(Claude)를 활용해 작성했으며, 최종 책임은 대천투데이 발행인·편집인에게 있습니다.</p></article></main>
+<main class="wrap" id="app"><article><h1>스마트팜 창업 꿈꾸는 청년농 80명, 농지·자금·인허가 실무 배워</h1><p>충남농업기술원 &#x27;스마트팜사관학교 창업 네트워킹 교육&#x27;</p><p>스마트팜 창업을 준비하는 청년들이 농지 구하는 법부터 대출 심사까지 창업 실무를 한자리에서 배웠다.</p><p>충남도 농업기술원은 8일 기술원 교육관에서 스마트팜사관학교 교육생과 창업 희망 청년 80여 명을 대상으로 &#x27;스마트팜사관학교 창업 네트워킹 교육&#x27;을 열었다.</p><p>교육은 재배 기술보다 창업 현장에서 막히기 쉬운 부분에 초점을 맞췄다. 한국농어촌공사와 농협 창업농지원센터 전문가가 비축농지 임대형 스마트팜, 정책자금 융자와 대출 심사, 시설 설치 인허가 절차를 안내했다.</p><p>아산 교육생의 딸기 가공·유통 사례와 예산 졸업생의 쪽파 창업 사례도 소개돼 참가자들이 다양한 영농 모델을 비교해 볼 수 있었다.</p><p>도 농업기술원은 스마트팜 창업은 초기 투자비가 큰 만큼 충분한 영농 경험과 준비가 필요하다며 맞춤형 교육과 창업 연계 지원을 이어가겠다고 밝혔다.</p><p>출처: 충청남도 농업기술원 보도자료(2026.12.8) 재구성</p><p>AI 활용 고지: 이 기사는 생성형 AI의 도움을 받아 작성했으며, 최종 책임은 대천투데이 발행인·편집인에게 있습니다.</p></article></main>
 <footer><div class="wrap">
   <div><div class="flogo">대천<i>투데이</i></div></div>
   <div>
@@ -241,9 +241,9 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
     <p id="visits" style="margin-top:10px;display:none">오늘 방문 <b id="v-today">–</b> · 전체 방문 <b id="v-total">–</b></p>
   </div>
 </div></footer>
-<script src="data/articles.js?v=1796890494"></script>
-<script src="data/events.js?v=1796890494"></script>
-<script src="data/i18n.js?v=1796890494"></script>
+<script src="data/articles.js?v=1796890749"></script>
+<script src="data/events.js?v=1796890749"></script>
+<script src="data/i18n.js?v=1796890749"></script>
 <script>
 const SECTIONS=["전체","보령","관광","충남","스포츠","생활","의회","오피니언"];
 const A=(window.ARTICLES||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
@@ -317,7 +317,7 @@ function view(id){
    ${a.mt?`<div class="src" style="margin:0 0 20px">${u.mtNote}</div>`:""}
    <div class="body ${/^[0-9\[\(\'"‘“]/.test(a.body[0])||LANG==='ja'?'':'dc'}" id="body">${a.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
    ${a0.source?`<div class="src">${u.src} · ${esc(a0.source)}</div>`:""}
-   ${a0.ai===false?"":`<div class="src ainote">${esc(a0.source?u.aiNote:u.aiNoteOp)} <a href="#/ai" style="text-decoration:underline">${esc(u.ai)}</a></div>`}
+   ${a0.ai===false?"":`<div class="src ainote">${esc(a0.section==="오피니언"?u.aiNoteOp:u.aiNote)} <a href="#/ai" style="text-decoration:underline">${esc(u.ai)}</a></div>`}
    <div class="rowhead"><h3>${u.related}</h3></div>
    <div class="cols">${A.filter(x=>x.id!==a.id).slice(0,3).map(T).map(x=>`<article><a href="a/${x.id}/"><span class="kick">${esc(secName(x.section))}</span><h4 class="hl">${esc(x.title)}</h4></a></article>`).join("")}</div>
   </article>${side()}</div>`;

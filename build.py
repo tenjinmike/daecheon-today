@@ -21,7 +21,7 @@ for a in arts:
             f'<meta property="og:title" content="{e(a["title"])}">\n<meta property="og:description" content="{e(desc)}">\n<meta property="og:type" content="article">\n<meta property="og:url" content="{url}">\n'
             + (f'<meta property="og:image" content="{BASE}/{a["image"]}">\n' if a.get("image") else "")
             + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script>window.PAGE_ID={json.dumps(a["id"])}</script>')
-    pre = f'<article><h1>{e(a["title"])}</h1><p>{e(a.get("subtitle",""))}</p>' + "".join(f"<p>{e(p)}</p>" for p in a["body"]) + (f"<p>출처: {e(a['source'])}</p>" if a.get("source") else "") + ("" if a.get("ai") is False else "<p>AI 활용 고지: 이 기사는 생성형 AI(Claude)를 활용해 작성했으며, 최종 책임은 대천투데이 발행인·편집인에게 있습니다.</p>") + "</article>"
+    pre = f'<article><h1>{e(a["title"])}</h1><p>{e(a.get("subtitle",""))}</p>' + "".join(f"<p>{e(p)}</p>" for p in a["body"]) + (f"<p>출처: {e(a['source'])}</p>" if a.get("source") else "") + ("" if a.get("ai") is False else ("<p>AI 활용 고지: 이 글은 필자의 의견을 바탕으로 생성형 AI의 도움을 받아 정리했으며, 책임은 필자와 대천투데이 발행인·편집인에게 있습니다.</p>" if a.get("section")=="오피니언" else "<p>AI 활용 고지: 이 기사는 생성형 AI의 도움을 받아 작성했으며, 최종 책임은 대천투데이 발행인·편집인에게 있습니다.</p>")) + "</article>"
     page = re.sub(r"<title>.*?</title>\s*<meta name=\"description\"[^>]*>\s*<meta property=\"og:site_name\"[^>]*>\s*<meta property=\"og:title\"[^>]*>\s*<meta property=\"og:type\"[^>]*>", lambda m: head + '\n<meta property="og:site_name" content="대천투데이">', tpl, count=1, flags=re.S)
     page = page.replace('<link rel="canonical" href="https://daecheon.co.kr/">\n', '', 1)  # 메인 canonical 제거(기사는 자체 canonical)
     assert "PAGE_ID" in page

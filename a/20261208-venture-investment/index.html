@@ -229,7 +229,7 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
 </header>
 <nav class="sec"><div class="wrap" id="nav"></div></nav>
 <div class="ticker"><div class="wrap"><span class="lbl" id="t-ticker">주요뉴스</span><div class="run"><span id="tick"></span></div></div></div>
-<main class="wrap" id="app"><article><h1>충남 유망기업, 올해 투자 100억 원 유치…목표의 2배</h1><p>벤처투자포럼·기업설명회 컨설팅 최종보고회…도내 55개사 참여</p><p>충남도가 올해 운영한 벤처투자포럼과 기업설명회(IR) 컨설팅을 통해 도내 기업이 모두 100억 원의 신규 투자를 받았다.</p><p>도는 8일 도청에서 사업 최종보고회를 열고 이 같은 결과를 공유했다. 처음 세운 목표(3개사·50억 원)의 두 배 규모다.</p><p>도는 4월부터 사업비 2억 원을 들여 벤처투자포럼 4회와 투자자와 기업이 비공개로 만나는 개별 설명회 12회를 열었고, 10월에는 일본 투자자를 겨냥한 설명회도 마련했다.</p><p>반도체 장비·소재, 인공지능 제조 솔루션, 자율주행 로봇, 바이오·헬스케어, 수소·배터리 재활용, 스마트 농축산 등 도내 유망기업 55개사가 참여했고, 벤처캐피털과 증권사 등 27개 기관에서 투자 전문가 31명이 함께했다.</p><p>도는 내년에 참여 기업과 투자자의 후속 만남을 늘려 실제 투자로 이어지도록 지원할 계획이다. 투자 유치에 관심 있는 보령 지역 기업은 충남도 중소기업지원과에 문의하면 된다.</p><p>출처: 충청남도 중소기업지원과 보도자료(2026.12.8) 재구성</p><p>AI 활용 고지: 이 기사는 생성형 AI(Claude)를 활용해 작성했으며, 최종 책임은 대천투데이 발행인·편집인에게 있습니다.</p></article></main>
+<main class="wrap" id="app"><article><h1>충남 유망기업, 올해 투자 100억 원 유치…목표의 2배</h1><p>벤처투자포럼·기업설명회 컨설팅 최종보고회…도내 55개사 참여</p><p>충남도가 올해 운영한 벤처투자포럼과 기업설명회(IR) 컨설팅을 통해 도내 기업이 모두 100억 원의 신규 투자를 받았다.</p><p>도는 8일 도청에서 사업 최종보고회를 열고 이 같은 결과를 공유했다. 처음 세운 목표(3개사·50억 원)의 두 배 규모다.</p><p>도는 4월부터 사업비 2억 원을 들여 벤처투자포럼 4회와 투자자와 기업이 비공개로 만나는 개별 설명회 12회를 열었고, 10월에는 일본 투자자를 겨냥한 설명회도 마련했다.</p><p>반도체 장비·소재, 인공지능 제조 솔루션, 자율주행 로봇, 바이오·헬스케어, 수소·배터리 재활용, 스마트 농축산 등 도내 유망기업 55개사가 참여했고, 벤처캐피털과 증권사 등 27개 기관에서 투자 전문가 31명이 함께했다.</p><p>도는 내년에 참여 기업과 투자자의 후속 만남을 늘려 실제 투자로 이어지도록 지원할 계획이다. 투자 유치에 관심 있는 보령 지역 기업은 충남도 중소기업지원과에 문의하면 된다.</p><p>출처: 충청남도 중소기업지원과 보도자료(2026.12.8) 재구성</p><p>AI 활용 고지: 이 기사는 생성형 AI의 도움을 받아 작성했으며, 최종 책임은 대천투데이 발행인·편집인에게 있습니다.</p></article></main>
 <footer><div class="wrap">
   <div><div class="flogo">대천<i>투데이</i></div></div>
   <div>
@@ -240,9 +240,9 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
     <p id="visits" style="margin-top:10px;display:none">오늘 방문 <b id="v-today">–</b> · 전체 방문 <b id="v-total">–</b></p>
   </div>
 </div></footer>
-<script src="data/articles.js?v=1796890494"></script>
-<script src="data/events.js?v=1796890494"></script>
-<script src="data/i18n.js?v=1796890494"></script>
+<script src="data/articles.js?v=1796890749"></script>
+<script src="data/events.js?v=1796890749"></script>
+<script src="data/i18n.js?v=1796890749"></script>
 <script>
 const SECTIONS=["전체","보령","관광","충남","스포츠","생활","의회","오피니언"];
 const A=(window.ARTICLES||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
@@ -316,7 +316,7 @@ function view(id){
    ${a.mt?`<div class="src" style="margin:0 0 20px">${u.mtNote}</div>`:""}
    <div class="body ${/^[0-9\[\(\'"‘“]/.test(a.body[0])||LANG==='ja'?'':'dc'}" id="body">${a.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
    ${a0.source?`<div class="src">${u.src} · ${esc(a0.source)}</div>`:""}
-   ${a0.ai===false?"":`<div class="src ainote">${esc(a0.source?u.aiNote:u.aiNoteOp)} <a href="#/ai" style="text-decoration:underline">${esc(u.ai)}</a></div>`}
+   ${a0.ai===false?"":`<div class="src ainote">${esc(a0.section==="오피니언"?u.aiNoteOp:u.aiNote)} <a href="#/ai" style="text-decoration:underline">${esc(u.ai)}</a></div>`}
    <div class="rowhead"><h3>${u.related}</h3></div>
    <div class="cols">${A.filter(x=>x.id!==a.id).slice(0,3).map(T).map(x=>`<article><a href="a/${x.id}/"><span class="kick">${esc(secName(x.section))}</span><h4 class="hl">${esc(x.title)}</h4></a></article>`).join("")}</div>
   </article>${side()}</div>`;
