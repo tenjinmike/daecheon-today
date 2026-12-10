@@ -237,6 +237,7 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
     <p><b>제호</b> 대천투데이 · <b>등록번호</b> 충남,아00703 · <b>등록일</b> 2026년 11월 25일 · <b>발행일</b> 2026년 12월 5일</p>
     <p><b>발행인·편집인</b> 임성민 · <b>청소년보호책임자</b> 임성민 · <a href="#/policy" style="text-decoration:underline">청소년보호정책</a></p>
     <p><b>발행소</b> 충청남도 보령시 고잠2길 4-9 (신흑동)</p>
+    <p><b id="t-corr">정정·반론보도 요청</b> <a href="mailto:admin@daecheon.co.kr?subject=%EC%A0%95%EC%A0%95%EB%B3%B4%EB%8F%84%20%EC%B2%AD%EA%B5%AC" style="text-decoration:underline">admin@daecheon.co.kr</a> · <a href="#/corrections" id="t-corrG" style="text-decoration:underline">처리 안내</a></p>
     <p id="visits" style="margin-top:10px;display:none">오늘 방문 <b id="v-today">–</b> · 전체 방문 <b id="v-total">–</b></p>
   </div>
 </div></footer>
@@ -263,7 +264,7 @@ function applyLang(){
   loadFont();
   const u=U(); document.documentElement.lang=LANG;
   setToday();
-  $("#t-tip").textContent=u.tip;$("#t-regional").textContent=u.regional;$("#t-adq").textContent=u.adq;$("#t-ticker").textContent=u.ticker;$("#t-motto").textContent=u.motto;
+  $("#t-tip").textContent=u.tip;$("#t-regional").textContent=u.regional;$("#t-adq").textContent=u.adq;$("#t-ticker").textContent=u.ticker;$("#t-motto").textContent=u.motto;$("#t-corr").textContent=u.corr;$("#t-corrG").textContent=u.corrGuide;
   $("#t-logo").innerHTML=LANG==="ja"?"大川<i>トゥデイ</i>":(LANG==="ko"?"대천<i>투데이</i>":"Daecheon<i> Today</i>");
   $("#langSel").value=LANG; $("#tick").innerHTML=A.map(a=>`<a href="a/${a.id}/">${esc(T(a).title)}</a>`).join(""); paintBtn();
 }
@@ -330,7 +331,8 @@ function copyLink(){const u=location.href,ok=()=>toast(U().copied);
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(ok,()=>legacyCopy(u,ok))}else legacyCopy(u,ok)}
 function legacyCopy(u,ok){const t=document.createElement("textarea");t.value=u;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();let d=false;try{d=document.execCommand("copy")}catch(e){}t.remove();d?ok():prompt("",u)}
 function share(){const d={title:document.title,url:location.href};if(navigator.share)navigator.share(d).catch(()=>{});else copyLink()}
-function route(){if(window.PAGE_ID&&!location.hash){view(window.PAGE_ID);return}const p=(location.hash.slice(1)||"/").split("/");if(p[1]==="a")view(p[2]);else if(p[1]==="s")home(decodeURIComponent(p[2]));else if(p[1]==="policy")policy();else home()}
+function corrections(){nav("");const u=U();$("#app").innerHTML=`<div class="art"><article><header><h1>${esc(u.corrTitle)}</h1></header><div class="body">${u.corrBody.map(p=>`<p>${esc(p)}</p>`).join("")}</div></article>${side()}</div>`;scrollTo(0,0)}
+function route(){if(window.PAGE_ID&&!location.hash){view(window.PAGE_ID);return}const p=(location.hash.slice(1)||"/").split("/");if(p[1]==="a")view(p[2]);else if(p[1]==="s")home(decodeURIComponent(p[2]));else if(p[1]==="policy")policy();else if(p[1]==="corrections")corrections();else home()}
 window.addEventListener("hashchange",route); applyLang(); route();
 
 
