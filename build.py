@@ -5,6 +5,10 @@ BASE = "https://daecheon.co.kr"
 js = "const window={};" + open("data/articles.js", encoding="utf-8").read() + ";console.log(JSON.stringify(window.ARTICLES))"
 arts = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
 tpl = open("index.html", encoding="utf-8").read()
+import time
+V = str(int(time.time()))
+tpl = re.sub(r'(data/\w+\.js)(\?v=\d+)?"', lambda m: m.group(1) + "?v=" + V + '"', tpl)
+open("index.html", "w", encoding="utf-8").write(tpl)  # 캐시 무효화용 버전 번호
 e = html.escape
 shutil.rmtree("a", ignore_errors=True)
 for a in arts:
