@@ -229,14 +229,14 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
 </header>
 <nav class="sec"><div class="wrap" id="nav"></div></nav>
 <div class="ticker"><div class="wrap"><span class="lbl" id="t-ticker">주요뉴스</span><div class="run"><span id="tick"></span></div></div></div>
-<main class="wrap" id="app"><article><h1>2027 충청 유니버시아드 성화 들고 달릴 주자 589명 모집…12월 31일까지</h1><p>선두주자 119명·동반주자 470명, 온라인 양식이나 이메일로 신청</p><p>충남을 비롯한 충청권 일원에서 열리는 2027 충청권 하계세계대학경기대회(유니버시아드)의 성화를 들고 달릴 주자를 모집한다.</p><p>대전시에 따르면 대회 조직위원회는 12월 31일까지 선두주자 119명과 동반주자 470명 등 모두 589명의 신청을 받는다.</p><p>뽑힌 주자에게는 티셔츠·반바지·모자·양말 등 주자용품과 기념품, 참가증서가 주어진다. 다만 교통비와 숙박비 같은 실비는 본인이 부담하는 것이 원칙이다.</p><p>신청은 온라인 양식이나 이메일로 신청서와 개인정보 수집·이용 동의서를 내면 된다. 시군별 구간과 일정은 조직위원회와 각 지자체 누리집에 올라온 공고문에서 확인할 수 있다.</p><p>대전 구간 봉송은 2027년 7월 15~16일 열리며, 계족산 &#x27;맨발로 달리는 황톳길&#x27; 구간도 포함됐다. 문의는 조직위원회 문화부 성화봉송팀(044-960-5857).</p></article></main>
+<main class="wrap" id="app"><article><h1>2027 충청 유니버시아드 성화 들고 달릴 주자 589명 모집…12월 31일까지</h1><p>선두주자 119명·동반주자 470명, 온라인 양식이나 이메일로 신청</p><p>충남을 비롯한 충청권 일원에서 열리는 2027 충청권 하계세계대학경기대회(유니버시아드)의 성화를 들고 달릴 주자를 모집한다.</p><p>대전시에 따르면 대회 조직위원회는 12월 31일까지 선두주자 119명과 동반주자 470명 등 모두 589명의 신청을 받는다.</p><p>뽑힌 주자에게는 티셔츠·반바지·모자·양말 등 주자용품과 기념품, 참가증서가 주어진다. 다만 교통비와 숙박비 같은 실비는 본인이 부담하는 것이 원칙이다.</p><p>신청은 온라인 양식이나 이메일로 신청서와 개인정보 수집·이용 동의서를 내면 된다. 시군별 구간과 일정은 조직위원회와 각 지자체 누리집에 올라온 공고문에서 확인할 수 있다.</p><p>대전 구간 봉송은 2027년 7월 15~16일 열리며, 계족산 &#x27;맨발로 달리는 황톳길&#x27; 구간도 포함됐다. 문의는 조직위원회 문화부 성화봉송팀(044-960-5857).</p><p>출처: 대전광역시 체육진흥과 시정소식(2026.12.8) 재구성</p><p>AI 활용 고지: 이 기사는 생성형 AI(Claude)를 활용해 작성했으며, 최종 책임은 대천투데이 발행인·편집인에게 있습니다.</p></article></main>
 <footer><div class="wrap">
   <div><div class="flogo">대천<i>투데이</i></div></div>
   <div>
     <p><b>제호</b> 대천투데이 · <b>등록번호</b> 충남,아00703 · <b>등록일</b> 2026년 11월 25일 · <b>발행일</b> 2026년 12월 5일</p>
     <p><b>발행인·편집인</b> 임성민 · <b>청소년보호책임자</b> 임성민 · <a href="#/policy" style="text-decoration:underline">청소년보호정책</a></p>
     <p><b>발행소</b> 충청남도 보령시 고잠2길 4-9 (신흑동)</p>
-    <p><b id="t-corr">정정·반론보도 요청</b> <a href="mailto:admin@daecheon.co.kr?subject=%EC%A0%95%EC%A0%95%EB%B3%B4%EB%8F%84%20%EC%B2%AD%EA%B5%AC" style="text-decoration:underline">admin@daecheon.co.kr</a> · <a href="#/corrections" id="t-corrG" style="text-decoration:underline">처리 안내</a></p>
+    <p><b id="t-corr">정정·반론보도 요청</b> <a href="mailto:admin@daecheon.co.kr?subject=%EC%A0%95%EC%A0%95%EB%B3%B4%EB%8F%84%20%EC%B2%AD%EA%B5%AC" style="text-decoration:underline">admin@daecheon.co.kr</a> · <a href="#/corrections" id="t-corrG" style="text-decoration:underline">처리 안내</a> · <a href="#/ai" id="t-ai" style="text-decoration:underline">AI 활용 원칙</a></p>
     <p id="visits" style="margin-top:10px;display:none">오늘 방문 <b id="v-today">–</b> · 전체 방문 <b id="v-total">–</b></p>
   </div>
 </div></footer>
@@ -263,7 +263,7 @@ function applyLang(){
   loadFont();
   const u=U(); document.documentElement.lang=LANG;
   setToday();
-  $("#t-tip").textContent=u.tip;$("#t-regional").textContent=u.regional;$("#t-adq").textContent=u.adq;$("#t-ticker").textContent=u.ticker;$("#t-motto").textContent=u.motto;$("#t-corr").textContent=u.corr;$("#t-corrG").textContent=u.corrGuide;
+  $("#t-tip").textContent=u.tip;$("#t-regional").textContent=u.regional;$("#t-adq").textContent=u.adq;$("#t-ticker").textContent=u.ticker;$("#t-motto").textContent=u.motto;$("#t-corr").textContent=u.corr;$("#t-corrG").textContent=u.corrGuide;$("#t-ai").textContent=u.ai;
   $("#t-logo").innerHTML=LANG==="ja"?"大川<i>トゥデイ</i>":(LANG==="ko"?"대천<i>투데이</i>":"Daecheon<i> Today</i>");
   $("#langSel").value=LANG; $("#tick").innerHTML=A.map(a=>`<a href="a/${a.id}/">${esc(T(a).title)}</a>`).join(""); paintBtn();
 }
@@ -316,6 +316,7 @@ function view(id){
    ${a.mt?`<div class="src" style="margin:0 0 20px">${u.mtNote}</div>`:""}
    <div class="body ${/^[0-9\[\(\'"‘“]/.test(a.body[0])||LANG==='ja'?'':'dc'}" id="body">${a.body.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
    ${a0.source?`<div class="src">${u.src} · ${esc(a0.source)}</div>`:""}
+   ${a0.ai===false?"":`<div class="src ainote">${esc(a0.source?u.aiNote:u.aiNoteOp)} <a href="#/ai" style="text-decoration:underline">${esc(u.ai)}</a></div>`}
    <div class="rowhead"><h3>${u.related}</h3></div>
    <div class="cols">${A.filter(x=>x.id!==a.id).slice(0,3).map(T).map(x=>`<article><a href="a/${x.id}/"><span class="kick">${esc(secName(x.section))}</span><h4 class="hl">${esc(x.title)}</h4></a></article>`).join("")}</div>
   </article>${side()}</div>`;
@@ -331,7 +332,8 @@ function copyLink(){const u=location.href,ok=()=>toast(U().copied);
 function legacyCopy(u,ok){const t=document.createElement("textarea");t.value=u;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();let d=false;try{d=document.execCommand("copy")}catch(e){}t.remove();d?ok():prompt("",u)}
 function share(){const d={title:document.title,url:location.href};if(navigator.share)navigator.share(d).catch(()=>{});else copyLink()}
 function corrections(){nav("");const u=U();$("#app").innerHTML=`<div class="art"><article><header><h1>${esc(u.corrTitle)}</h1></header><div class="body">${u.corrBody.map(p=>`<p>${esc(p)}</p>`).join("")}</div></article>${side()}</div>`;scrollTo(0,0)}
-function route(){if(window.PAGE_ID&&!location.hash){view(window.PAGE_ID);return}const p=(location.hash.slice(1)||"/").split("/");if(p[1]==="a")view(p[2]);else if(p[1]==="s")home(decodeURIComponent(p[2]));else if(p[1]==="policy")policy();else if(p[1]==="corrections")corrections();else home()}
+function aiPolicy(){nav("");const u=U();document.title=u.ai+" | "+u.name;$("#app").innerHTML=`<div class="art"><article><header><h1>${esc(u.ai)}</h1></header><div class="body">${u.aiBody.map(p=>`<p>${esc(p)}</p>`).join("")}</div></article>${side()}</div>`;scrollTo(0,0)}
+function route(){if(window.PAGE_ID&&!location.hash){view(window.PAGE_ID);return}const p=(location.hash.slice(1)||"/").split("/");if(p[1]==="a")view(p[2]);else if(p[1]==="s")home(decodeURIComponent(p[2]));else if(p[1]==="policy")policy();else if(p[1]==="corrections")corrections();else if(p[1]==="ai")aiPolicy();else home()}
 window.addEventListener("hashchange",route); applyLang(); route();
 
 
