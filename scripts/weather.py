@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """대천해수욕장 현재 날씨(기상청 초단기실황)·미세먼지(에어코리아)를 받아 data/weather.json 으로 저장.
 인증키는 환경변수 DATA_GO_KR_KEY (GitHub Secrets). 출처표시: 기상청, 한국환경공단."""
-import os, json, math, urllib.request, urllib.parse, datetime, sys
+import os, json, math, time, urllib.request, urllib.parse, datetime, sys
 KEY = os.environ.get("DATA_GO_KR_KEY", "").strip()
 if not KEY: sys.exit("DATA_GO_KR_KEY 없음")
 KST = datetime.timezone(datetime.timedelta(hours=9))
@@ -19,11 +19,24 @@ def grid(lat, lon):  # 기상청 격자 변환(LCC)
     th = th - 2 * math.pi if th > math.pi else th + 2 * math.pi if th < -math.pi else th
     return int(ra * math.sin(th * sn) + XO + 0.5), int(ro - ra * math.cos(th * sn) + YO + 0.5)
 
-def get(url, params):
+def get(url, params, tries=3):
     q = urllib.parse.urlencode({**params, "serviceKey": KEY}, safe="%")  # 인코딩된 키도 그대로 통과
     if "%" not in KEY: q = urllib.parse.urlencode({**params, "serviceKey": KEY})
-    with urllib.request.urlopen(url + "?" + q, timeout=20) as r:
-        return json.loads(r.read().decode("utf-8"))
+    for n in range(tries):  # 공공 API가 가끔 응답 시간 초과 → 몇 번 다시 시도
+        try:
+            with urllib.request.urlopen(url + "?" + q, timeout=20) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except Exception as e:
+            if n == tries - 1: raise
+            print(f"재시도 {n + 1}/{tries - 1}:", e, file=sys.stderr)
+            time.sleep(10 * (n + 1))
+
+try:  # 한쪽만 실패하면 그쪽 값은 직전 파일 것을 그대로 씀
+    prev = json.load(open("data/weather.json", encoding="utf-8"))
+except Exception:
+    prev = {}
+KMA_KEYS = ("temp", "humidity", "wind", "windDir", "rain1h", "pty", "obsTime")
+AIR_KEYS = ("pm10", "pm25", "airStation")
 
 out = {"updated": now.strftime("%Y-%m-%dT%H:%M:%S+09:00"), "place": "대천해수욕장"}
 try:
@@ -48,6 +61,12 @@ try:
         print("보령 측정소 못 찾음:", [i.get("stationName") for i in items][:40], file=sys.stderr)
 except Exception as e:
     print("에어코리아 실패:", e, file=sys.stderr)
-if "temp" not in out and "pm10" not in out: sys.exit("받아온 값이 없음 — 기존 파일 유지")
+if "temp" not in out and "pm10" not in out:
+    # 두 곳 모두 실패: 작업을 실패로 끝내지 않고 기존 파일을 그대로 둔다(다음 실행에서 다시 받음)
+    print("::warning::기상청·에어코리아 모두 응답 없음 — 기존 날씨 유지")
+    sys.exit(0)
+for keys, name in ((KMA_KEYS, "temp"), (AIR_KEYS, "pm10")):
+    if name not in out:
+        out.update({k: prev[k] for k in keys if k in prev})
 json.dump(out, open("data/weather.json", "w", encoding="utf-8"), ensure_ascii=False)
 print(out)
