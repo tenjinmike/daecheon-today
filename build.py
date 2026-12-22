@@ -3,7 +3,7 @@
 import json, subprocess, html, os, shutil, re
 BASE = "https://daecheon.co.kr"
 js = "const window={};" + open("data/articles.js", encoding="utf-8").read() + ";console.log(JSON.stringify(window.ARTICLES))"
-arts = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+arts = json.loads(subprocess.run(["node"], input=js, capture_output=True, text=True, encoding="utf-8", check=True).stdout)  # stdin으로 넘김: 파일이 커져도 인자 길이 제한 없음
 tpl = open("index.html", encoding="utf-8").read()
 import time
 V = str(int(time.time()))
