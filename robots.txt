@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://daecheon.co.kr/sitemap.xml
+Sitemap: https://daecheon.co.kr/news-sitemap.xml

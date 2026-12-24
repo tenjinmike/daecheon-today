@@ -19,6 +19,10 @@ def img_url(a): return f"{BASE}/{a['image']}" if a.get("image") else DEFAULT_IMG
 def desc_of(a): return a.get("subtitle") or a["body"][0][:120]
 def links(lst): return "<ul>" + "".join(f'<li><a href="/a/{x["id"]}/">{e(x["title"])}</a> <small>{x["date"]} · {e(x["section"])}</small></li>' for x in lst) + "</ul>"
 
+SLUG = {"보령": "boryeong", "관광": "tour", "충남": "chungnam", "스포츠": "sports", "생활": "life", "의회": "council", "오피니언": "opinion"}
+secs = [s for s in SLUG if any(a["section"] == s for a in arts)]
+sec_nav = '<nav><a href="/">전체</a> ' + " ".join(f'<a href="/s/{SLUG[s]}/">{e(s)}</a>' for s in secs) + "</nav>"
+
 # 1) 기사별 정적 페이지
 art_tpl = re.sub(r"<!--home-meta-->.*?<!--/home-meta-->\n?", "", tpl, count=1, flags=re.S)  # 메인 전용 메타 제거
 shutil.rmtree("a", ignore_errors=True)
@@ -34,7 +38,7 @@ for a in arts:
           "mainEntityOfPage": url}
     bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
           {"@type": "ListItem", "position": 1, "name": "대천투데이", "item": BASE + "/"},
-          {"@type": "ListItem", "position": 2, "name": a["section"], "item": f"{BASE}/#/s/{a['section']}"},
+          {"@type": "ListItem", "position": 2, "name": a["section"], "item": f"{BASE}/s/{SLUG[a['section']]}/"},
           {"@type": "ListItem", "position": 3, "name": a["title"], "item": url}]}
     head = (f'<title>{e(a["title"])} | 대천투데이</title>\n<meta name="description" content="{e(desc)}">\n<link rel="canonical" href="{url}">\n'
             f'<meta property="og:title" content="{e(a["title"])}">\n<meta property="og:description" content="{e(desc)}">\n<meta property="og:type" content="article">\n<meta property="og:url" content="{url}">\n'
@@ -46,7 +50,7 @@ for a in arts:
     others = [x for x in arts if x["id"] != a["id"]]
     same = [x for x in others if x["section"] == a["section"]][:5]
     latest = [x for x in others if x not in same][:8]
-    pre = (f'<article><p><a href="/">대천투데이</a> › {e(a["section"])}</p><h1>{e(a["title"])}</h1><p>{e(a.get("subtitle",""))}</p>'
+    pre = (sec_nav + f'<article><p><a href="/">대천투데이</a> › <a href="/s/{SLUG[a["section"]]}/">{e(a["section"])}</a></p><h1>{e(a["title"])}</h1><p>{e(a.get("subtitle",""))}</p>'
            f'<p><time datetime="{pub}">{a["date"]}</time> · {e(a.get("byline",""))}</p>' + img
            + "".join(f"<p>{e(p)}</p>" for p in a["body"]) + (f"<p>출처: {e(a['source'])}</p>" if a.get("source") else "") + note + "</article>"
            + (f'<section><h2>{e(a["section"])} 관련 기사</h2>{links(same)}</section>' if same else "")
@@ -58,15 +62,46 @@ for a in arts:
     os.makedirs(f"a/{a['id']}", exist_ok=True)
     open(f"a/{a['id']}/index.html", "w", encoding="utf-8").write(page)
 
-# 2) 메인 페이지 사전렌더(검색로봇용 최신 기사 목록; 화면은 스크립트가 바로 다시 그림)
-home_pre = ('<h1>대천투데이 — 보령 뉴스·보령시 소식</h1><p>충남 보령 지역 인터넷신문. 보령시·보령시의회·대천해수욕장·읍면동 소식을 전합니다.</p>'
-            + "".join(f'<article><h2><a href="/a/{a["id"]}/">{e(a["title"])}</a></h2><p><time datetime="{a["date"]}">{a["date"]}</time> · {e(a["section"])} · {e(desc_of(a))}</p></article>' for a in arts[:40]))
+# 2) 섹션별 정적 페이지 /s/<slug>/ (검색로봇이 따라갈 수 있는 실제 주소)
+def item(a): return f'<article><h2><a href="/a/{a["id"]}/">{e(a["title"])}</a></h2><p><time datetime="{a["date"]}">{a["date"]}</time> · {e(a["section"])} · {e(desc_of(a))}</p></article>'
+shutil.rmtree("s", ignore_errors=True)
+for s in secs:
+    L = [a for a in arts if a["section"] == s]
+    url = f"{BASE}/s/{SLUG[s]}/"
+    title = f"{s} 뉴스 | 대천투데이 보령 뉴스"
+    desc = f"대천투데이 {s} 섹션 — 충남 보령 지역 인터넷신문의 {s} 관련 최신 기사 모음."
+    head = (f'<title>{e(title)}</title>\n<meta name="description" content="{e(desc)}">\n<link rel="canonical" href="{url}">\n'
+            f'<meta property="og:title" content="{e(title)}">\n<meta property="og:description" content="{e(desc)}">\n<meta property="og:type" content="website">\n<meta property="og:url" content="{url}">\n'
+            f'<meta property="og:image" content="{DEFAULT_IMG}">\n<script>window.SEC_ID={json.dumps(s)}</script>')
+    pre = sec_nav + f'<h1>{e(s)} 뉴스</h1>' + "".join(item(a) for a in L)
+    page = re.sub(r"<title>.*?</title>\s*<meta name=\"description\"[^>]*>\s*<meta property=\"og:site_name\"[^>]*>\s*<meta property=\"og:title\"[^>]*>\s*<meta property=\"og:type\"[^>]*>", lambda m: head + '\n<meta property="og:site_name" content="대천투데이">', art_tpl, count=1, flags=re.S)
+    page = page.replace('<link rel="canonical" href="https://daecheon.co.kr/">\n', '', 1)
+    assert "SEC_ID" in page
+    page = page.replace('<main class="wrap" id="app"></main>', f'<main class="wrap" id="app">{pre}</main>', 1)
+    os.makedirs(f"s/{SLUG[s]}", exist_ok=True)
+    open(f"s/{SLUG[s]}/index.html", "w", encoding="utf-8").write(page)
+
+# 3) 메인 페이지 사전렌더(검색로봇용 최신 기사 목록; 화면은 스크립트가 바로 다시 그림)
+home_pre = (sec_nav + '<h1>대천투데이 — 보령 뉴스·보령시 소식</h1><p>충남 보령 지역 인터넷신문. 보령시·보령시의회·대천해수욕장·읍면동 소식을 전합니다.</p>'
+            + "".join(item(a) for a in arts[:40]))
 home = tpl.replace('<main class="wrap" id="app"></main>', f'<main class="wrap" id="app">{home_pre}</main>', 1)
 open("index.html", "w", encoding="utf-8").write(home)
+# 404 페이지: 없는 주소로 와도 메인 화면과 기사 목록을 보여 줌(검색로봇에는 404 상태)
+open("404.html", "w", encoding="utf-8").write(re.sub(r"<!--home-meta-->.*?<!--/home-meta-->\n?", "", home, count=1, flags=re.S)
+    .replace('<link rel="canonical" href="https://daecheon.co.kr/">\n', '<meta name="robots" content="noindex">\n', 1))
 
-# 3) sitemap.xml
+# 4) sitemap.xml + 뉴스 사이트맵(최근 2일, 구글 뉴스용)
 latest_date = arts[0]["date"] if arts else ""
-urls = [f"<url><loc>{BASE}/</loc><lastmod>{latest_date}</lastmod><changefreq>daily</changefreq></url>"] + [f"<url><loc>{BASE}/a/{a['id']}/</loc><lastmod>{a['date']}</lastmod></url>" for a in arts]
+urls = ([f"<url><loc>{BASE}/</loc><lastmod>{latest_date}</lastmod><changefreq>daily</changefreq></url>"]
+        + [f"<url><loc>{BASE}/s/{SLUG[s]}/</loc><lastmod>{next(a['date'] for a in arts if a['section'] == s)}</lastmod><changefreq>daily</changefreq></url>" for s in secs]
+        + [f"<url><loc>{BASE}/a/{a['id']}/</loc><lastmod>{a['date']}</lastmod></url>" for a in arts])
+if latest_date:
+    cut = (datetime.fromisoformat(latest_date) - timedelta(days=2)).date().isoformat()
+    news = [a for a in arts if a["date"] >= cut]
+    open("news-sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
+        + "\n".join(f'<url><loc>{BASE}/a/{a["id"]}/</loc><news:news><news:publication><news:name>대천투데이</news:name><news:language>ko</news:language></news:publication>'
+                    f'<news:publication_date>{a["date"]}T09:00:00+09:00</news:publication_date><news:title>{e(a["title"])}</news:title></news:news></url>' for a in news)
+        + "\n</urlset>\n")
 open("sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
 
 # 4) rss.xml (네이버 서치어드바이저·구글에 제출)
@@ -76,5 +111,5 @@ items = "".join(f'<item><title>{e(a["title"])}</title><link>{BASE}/a/{a["id"]}/<
 open("rss.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>대천투데이 | 보령 뉴스</title>'
     f'<link>{BASE}/</link><description>충남 보령 지역 인터넷신문 대천투데이</description><language>ko</language>'
     f'<lastBuildDate>{rfc822(latest_date) if latest_date else ""}</lastBuildDate>\n{items}</channel></rss>\n')
-open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/news-sitemap.xml\n")
 print("built", len(arts), "pages")
