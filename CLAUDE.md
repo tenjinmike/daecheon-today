@@ -14,7 +14,8 @@
 ```js
 { id:"YYYYMMDD-slug", date:"YYYY-MM-DD", section:"보령|충남|스포츠|생활|관광|의회|오피니언",
   type:"자체|보도자료|전재", title:"", subtitle:"", byline:"대천투데이 편집국",
-  source:"○○ 보도자료(YYYY.M.D) 재구성", image:"img/..", caption:"... (사진=○○ 제공)", body:["문단", ...] }
+  source:"○○ 보도자료(YYYY.M.D) 재구성", image:"img/..", caption:"... (사진=○○ 제공)", body:["문단", ...],
+  photos:[{src:"img/..", caption:".."}] /* 선택: 본문 아래 추가 사진(포토 기사용). 번역 캡션은 i18n의 photoCaptions:[..] */ }
 ```
 
 ## 휴간일 (사용자 결정 2026-12-13)

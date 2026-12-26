@@ -52,7 +52,7 @@ for a in arts:
     latest = [x for x in others if x not in same][:8]
     pre = (sec_nav + f'<article><p><a href="/">대천투데이</a> › <a href="/s/{SLUG[a["section"]]}/">{e(a["section"])}</a></p><h1>{e(a["title"])}</h1><p>{e(a.get("subtitle",""))}</p>'
            f'<p><time datetime="{pub}">{a["date"]}</time> · {e(a.get("byline",""))}</p>' + img
-           + "".join(f"<p>{e(p)}</p>" for p in a["body"]) + (f"<p>출처: {e(a['source'])}</p>" if a.get("source") else "") + note + "</article>"
+           + "".join(f"<p>{e(p)}</p>" for p in a["body"]) + "".join(f'<figure><img src="/{p["src"]}" alt="{e(p.get("caption",""))}" loading="lazy"><figcaption>{e(p.get("caption",""))}</figcaption></figure>' for p in a.get("photos", [])) + (f"<p>출처: {e(a['source'])}</p>" if a.get("source") else "") + note + "</article>"
            + (f'<section><h2>{e(a["section"])} 관련 기사</h2>{links(same)}</section>' if same else "")
            + f'<section><h2>최신 보령 뉴스</h2>{links(latest)}</section>')
     page = re.sub(r"<title>.*?</title>\s*<meta name=\"description\"[^>]*>\s*<meta property=\"og:site_name\"[^>]*>\s*<meta property=\"og:title\"[^>]*>\s*<meta property=\"og:type\"[^>]*>", lambda m: head + '\n<meta property="og:site_name" content="대천투데이">', art_tpl, count=1, flags=re.S)
