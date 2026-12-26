@@ -144,13 +144,18 @@ nav.sec a.on::after{content:"";position:absolute;left:16px;right:16px;bottom:0;h
 .ad-film{background:linear-gradient(135deg,#141414 0%,#2a2a2a 60%,#5a4a1e 100%)}
 .ad-film b{color:#e9c46a}
 
-.topads{margin:14px auto 4px}
-.topads .row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.topads .ad{min-height:0;padding:12px 16px 12px}
-.topads .ad b{font-size:19px;margin:2px 0 3px}
-.topads .ad p{font-size:12.5px}
-.topads .ad .go{margin-top:5px}
-@media (max-width:760px){.topads .row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:4px}.topads .ad{scroll-snap-align:start}}
+.topads{margin:12px auto 10px}
+.topads .row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.topads .ad{min-height:0;padding:10px 12px 10px}
+.topads .ad .k{font-size:10.5px}
+.topads .ad b{font-size:16px;margin:2px 0 2px}
+.topads .ad p{font-size:11.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.topads .ad .go{margin-top:4px;font-size:11px}
+.ad-empty{background:transparent;border:1.5px dashed var(--rule);color:var(--mute)!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.ad-empty b{color:var(--ink)}
+.ad-empty .go{border-color:var(--mute)!important}
+@media (max-width:900px){.topads .row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:46%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:4px}.topads .ad{scroll-snap-align:start}}
+@media (max-width:520px){.topads .row{grid-auto-columns:72%}}
 /* section rows */
 .rowhead{display:flex;align-items:baseline;justify-content:space-between;margin:34px 0 14px;border-top:3px solid var(--ink);padding-top:10px}
 .rowhead h3{margin:0;font-family:var(--serif);font-size:22px;font-weight:900}
@@ -258,9 +263,9 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
   <div class="motto" id="t-motto">보령의 오늘을 전합니다</div>
   <div class="double"></div>
 </header>
+<div class="wrap topads" aria-label="광고"><div class="row"><a class="ad ad-sky" href="https://bigsky.kr" target="_blank" rel="sponsored noopener"><span class="tag">광고</span><span class="k">대천해수욕장 펜션</span><b>큰하늘 펜션</b><p>보령 신흑동, 대천 바다 여행의 하룻밤</p><span class="go">객실·예약 보기 →</span></a><a class="ad ad-blue" href="https://www.blueit.kr" target="_blank" rel="sponsored noopener"><span class="tag">광고</span><span class="k">IT 현장지원 · 데이터센터</span><b>블루아이티 BlueIT</b><p>스마트핸즈·데이터센터 지원, IT 헬프데스크, 사무실 IT 이전</p><span class="go">서비스 보기 →</span></a><a class="ad ad-film" href="https://limfilm.com" target="_blank" rel="sponsored noopener"><span class="tag">광고</span><span class="k">영화 수입·배급</span><b>임필름 LIMFILM</b><p>해외 영화 수입·배급과 자막 작업</p><span class="go">자세히 보기 →</span></a><a class="ad ad-empty" href="mailto:admin@daecheon.co.kr?subject=%EA%B4%91%EA%B3%A0%EB%AC%B8%EC%9D%98"><span class="k">AD</span><b>광고 자리</b><span class="go">광고 문의 →</span></a><a class="ad ad-empty" href="mailto:admin@daecheon.co.kr?subject=%EA%B4%91%EA%B3%A0%EB%AC%B8%EC%9D%98"><span class="k">AD</span><b>광고 자리</b><span class="go">광고 문의 →</span></a></div></div>
 <nav class="sec"><div class="wrap" id="nav"></div></nav>
 <div class="ticker"><div class="wrap"><span class="lbl" id="t-ticker">주요뉴스</span><div class="run"><span id="tick"></span></div></div></div>
-<div class="wrap topads" aria-label="광고"><div class="row"><a class="ad ad-sky" href="https://bigsky.kr" target="_blank" rel="sponsored noopener"><span class="tag">광고</span><span class="k">대천해수욕장 펜션</span><b>큰하늘 펜션</b><p>보령 신흑동, 대천 바다 여행의 하룻밤</p><span class="go">객실·예약 보기 →</span></a><a class="ad ad-blue" href="https://www.blueit.kr" target="_blank" rel="sponsored noopener"><span class="tag">광고</span><span class="k">IT 현장지원 · 데이터센터</span><b>블루아이티 BlueIT</b><p>스마트핸즈·데이터센터 지원, IT 헬프데스크, 사무실 IT 이전</p><span class="go">서비스 보기 →</span></a><a class="ad ad-film" href="https://limfilm.com" target="_blank" rel="sponsored noopener"><span class="tag">광고</span><span class="k">영화 수입·배급</span><b>임필름 LIMFILM</b><p>해외 영화 수입·배급과 자막 작업</p><span class="go">자세히 보기 →</span></a></div></div>
 <main class="wrap" id="app"><nav><a href="/">전체</a> <a href="/s/boryeong/">보령</a> <a href="/s/tour/">관광</a> <a href="/s/chungnam/">충남</a> <a href="/s/sports/">스포츠</a> <a href="/s/life/">생활</a> <a href="/s/opinion/">오피니언</a></nav><article><p><a href="/">대천투데이</a> › <a href="/s/chungnam/">충남</a></p><h1>화재 3년 만에 첫 삽…이웃 서천특화시장, 1.5배 커져 2028년 재개장</h1><p>사업비 432억 원, 지상 2층·지하 1층 규모로 재건축 기공</p><p><time datetime="2026-12-08T09:00:00+09:00">2026-12-08</time> · 대천투데이 편집국</p><p>2024년 1월 큰불로 점포 227곳이 잿더미가 된 서천특화시장이 재건축 공사를 시작했다. 보령과 맞닿은 서천의 대표 수산시장이 다시 문을 여는 시점은 2028년 11월이다.</p><p>충남도와 서천군은 8일 시장 부지에서 박수현 지사, 유승광 서천군수, 상인 등 100여 명이 참석한 가운데 재건축 기공식과 안전기원식을 열었다.</p><p>새 시장은 국비·도비·군비 432억 원을 들여 연면적 1만 1144㎡로 짓는다. 불에 타기 전 시장(7033㎡)보다 약 1.5배 넓다. 상인회가 요구한 면적 확대를 받아들여 지난 9월 설계도 바꿨다.</p><p>재건축은 순탄치 않았다. 첫 시공사가 법정관리에 들어가면서 올해 2월 계약이 해지됐고, 8월에야 새 시공사를 정해 사업을 다시 궤도에 올렸다. 그동안 상인들은 도와 군이 55억 원을 들여 만든 임시 시장에서 장사를 이어 왔다.</p><p>이날 행사에서는 시공사가 안전 시공 결의문을 전달했고, 안전과 번영을 뜻하는 석조 해태상 4개가 새 시장 네 곳에 설치될 예정이다.</p><p>박 지사는 &quot;2028년 겨울 새 시장이 문을 여는 날 첫 손님으로 오겠다&quot;고 말했다.</p><p>출처: 충청남도 소상공경제정책과 보도자료(2026.12.8) 재구성</p><p>AI 활용 고지: 이 기사는 생성형 AI의 도움을 받아 작성했으며, 최종 책임은 대천투데이 발행인·편집인에게 있습니다.</p></article><section><h2>충남 관련 기사</h2><ul><li><a href="/a/20261208-budget-participation/">도민이 낸 아이디어가 사업으로…충남 도민참여예산 올해 성과 공유</a> <small>2026-12-08 · 충남</small></li><li><a href="/a/20261208-venture-investment/">충남 유망기업, 올해 투자 100억 원 유치…목표의 2배</a> <small>2026-12-08 · 충남</small></li><li><a href="/a/20261208-smartfarm/">스마트팜 창업 꿈꾸는 청년농 80명, 농지·자금·인허가 실무 배워</a> <small>2026-12-08 · 충남</small></li></ul></section><section><h2>최신 보령 뉴스</h2><ul><li><a href="/a/20261226-year-end-donations/">라면 350박스·우유 1,000팩…보령 기업·단체 연말 나눔, 복지시설 24곳에 전달</a> <small>2026-12-26 · 보령</small></li><li><a href="/a/20261226-biennale-ai-video/">원산도 유채꽃밭·고대도 해안길을 AI로 미리…섬비엔날레, 개막 100일 앞두고 2분 홍보영상 공개</a> <small>2026-12-26 · 관광</small></li><li><a href="/a/20261225-winter-guide/">성탄 불빛부터 새해 첫 해까지…보령 겨울 나들이, 대천투데이가 한데 모았다</a> <small>2026-12-25 · 관광</small></li><li><a href="/a/20261225-december-numbers/">숫자로 본 보령의 12월…1인가구 38.6%, 선수단 2만9천 명, 드론 518회 비행</a> <small>2026-12-25 · 보령</small></li><li><a href="/a/20261225-calendar-2027/">2027년 보령 달력 미리 보기…6대 메가이벤트, 정해진 것과 아직 모르는 것</a> <small>2026-12-25 · 보령</small></li><li><a href="/a/20261225-opinion-mega-events/">[발행인 칼럼] 47개 사업보다 중요한 것…2027 메가이벤트, ‘시민 지갑’으로 성적표를 매기자</a> <small>2026-12-25 · 오피니언</small></li><li><a href="/a/20261225-opinion-kangchon/">[발행인 칼럼] 조회수 3,400만 회 ‘깡촌캉스2’ 보령편, 화면 속 길을 진짜 여행길로</a> <small>2026-12-25 · 오피니언</small></li><li><a href="/a/20261224-power-rate/">보령 공장 전기요금, 내년 4월부터 kWh당 11.5원 내린다…2028년부터는 12.5원</a> <small>2026-12-24 · 보령</small></li></ul></section></main>
 <footer><div class="wrap">
   <div><div class="flogo">대천<i>투데이</i></div></div>
@@ -272,9 +277,9 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
     <p id="visits" style="margin-top:10px;display:none">오늘 방문 <b id="v-today">–</b> · 전체 방문 <b id="v-total">–</b></p>
   </div>
 </div></footer>
-<script src="data/articles.js?v=1798267158"></script>
-<script src="data/events.js?v=1798267158"></script>
-<script src="data/i18n.js?v=1798267158"></script>
+<script src="data/articles.js?v=1798267305"></script>
+<script src="data/events.js?v=1798267305"></script>
+<script src="data/i18n.js?v=1798267305"></script>
 <script>
 const SECTIONS=["전체","보령","관광","충남","스포츠","생활","의회","오피니언"];
 const A=(window.ARTICLES||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));

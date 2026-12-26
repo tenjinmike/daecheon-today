@@ -144,13 +144,18 @@ nav.sec a.on::after{content:"";position:absolute;left:16px;right:16px;bottom:0;h
 .ad-film{background:linear-gradient(135deg,#141414 0%,#2a2a2a 60%,#5a4a1e 100%)}
 .ad-film b{color:#e9c46a}
 
-.topads{margin:14px auto 4px}
-.topads .row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.topads .ad{min-height:0;padding:12px 16px 12px}
-.topads .ad b{font-size:19px;margin:2px 0 3px}
-.topads .ad p{font-size:12.5px}
-.topads .ad .go{margin-top:5px}
-@media (max-width:760px){.topads .row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:4px}.topads .ad{scroll-snap-align:start}}
+.topads{margin:12px auto 10px}
+.topads .row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.topads .ad{min-height:0;padding:10px 12px 10px}
+.topads .ad .k{font-size:10.5px}
+.topads .ad b{font-size:16px;margin:2px 0 2px}
+.topads .ad p{font-size:11.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.topads .ad .go{margin-top:4px;font-size:11px}
+.ad-empty{background:transparent;border:1.5px dashed var(--rule);color:var(--mute)!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.ad-empty b{color:var(--ink)}
+.ad-empty .go{border-color:var(--mute)!important}
+@media (max-width:900px){.topads .row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:46%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:4px}.topads .ad{scroll-snap-align:start}}
+@media (max-width:520px){.topads .row{grid-auto-columns:72%}}
 /* section rows */
 .rowhead{display:flex;align-items:baseline;justify-content:space-between;margin:34px 0 14px;border-top:3px solid var(--ink);padding-top:10px}
 .rowhead h3{margin:0;font-family:var(--serif);font-size:22px;font-weight:900}
@@ -258,9 +263,9 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
   <div class="motto" id="t-motto">보령의 오늘을 전합니다</div>
   <div class="double"></div>
 </header>
+<div class="wrap topads" aria-label="광고"><div class="row"><a class="ad ad-sky" href="https://bigsky.kr" target="_blank" rel="sponsored noopener"><span class="tag">광고</span><span class="k">대천해수욕장 펜션</span><b>큰하늘 펜션</b><p>보령 신흑동, 대천 바다 여행의 하룻밤</p><span class="go">객실·예약 보기 →</span></a><a class="ad ad-blue" href="https://www.blueit.kr" target="_blank" rel="sponsored noopener"><span class="tag">광고</span><span class="k">IT 현장지원 · 데이터센터</span><b>블루아이티 BlueIT</b><p>스마트핸즈·데이터센터 지원, IT 헬프데스크, 사무실 IT 이전</p><span class="go">서비스 보기 →</span></a><a class="ad ad-film" href="https://limfilm.com" target="_blank" rel="sponsored noopener"><span class="tag">광고</span><span class="k">영화 수입·배급</span><b>임필름 LIMFILM</b><p>해외 영화 수입·배급과 자막 작업</p><span class="go">자세히 보기 →</span></a><a class="ad ad-empty" href="mailto:admin@daecheon.co.kr?subject=%EA%B4%91%EA%B3%A0%EB%AC%B8%EC%9D%98"><span class="k">AD</span><b>광고 자리</b><span class="go">광고 문의 →</span></a><a class="ad ad-empty" href="mailto:admin@daecheon.co.kr?subject=%EA%B4%91%EA%B3%A0%EB%AC%B8%EC%9D%98"><span class="k">AD</span><b>광고 자리</b><span class="go">광고 문의 →</span></a></div></div>
 <nav class="sec"><div class="wrap" id="nav"></div></nav>
 <div class="ticker"><div class="wrap"><span class="lbl" id="t-ticker">주요뉴스</span><div class="run"><span id="tick"></span></div></div></div>
-<div class="wrap topads" aria-label="광고"><div class="row"><a class="ad ad-sky" href="https://bigsky.kr" target="_blank" rel="sponsored noopener"><span class="tag">광고</span><span class="k">대천해수욕장 펜션</span><b>큰하늘 펜션</b><p>보령 신흑동, 대천 바다 여행의 하룻밤</p><span class="go">객실·예약 보기 →</span></a><a class="ad ad-blue" href="https://www.blueit.kr" target="_blank" rel="sponsored noopener"><span class="tag">광고</span><span class="k">IT 현장지원 · 데이터센터</span><b>블루아이티 BlueIT</b><p>스마트핸즈·데이터센터 지원, IT 헬프데스크, 사무실 IT 이전</p><span class="go">서비스 보기 →</span></a><a class="ad ad-film" href="https://limfilm.com" target="_blank" rel="sponsored noopener"><span class="tag">광고</span><span class="k">영화 수입·배급</span><b>임필름 LIMFILM</b><p>해외 영화 수입·배급과 자막 작업</p><span class="go">자세히 보기 →</span></a></div></div>
 <main class="wrap" id="app"><nav><a href="/">전체</a> <a href="/s/boryeong/">보령</a> <a href="/s/tour/">관광</a> <a href="/s/chungnam/">충남</a> <a href="/s/sports/">스포츠</a> <a href="/s/life/">생활</a> <a href="/s/opinion/">오피니언</a></nav><article><p><a href="/">대천투데이</a> › <a href="/s/boryeong/">보령</a></p><h1>보령시민이 뽑은 올해 1위 뉴스는 ‘발전공기업 통합본사 유치’</h1><p>시민 1,030명 참여 ‘2026 보령시정 10대 뉴스’…워케이션센터 개관 2위, 국도77호 남포~신흑 우회도로 예타 통과 3위</p><p><time datetime="2026-12-23T09:00:00+09:00">2026-12-23</time> · 대천투데이 편집국</p><figure><img src="/img/20261223-cityhall.jpg" alt="보령시청 (사진=보령시 제공)" width="1400" loading="lazy"><figcaption>보령시청 (사진=보령시 제공)</figcaption></figure><p>보령시민들은 올해 가장 큰 시정 뉴스로 발전공기업 통합본사 유치 활동을 꼽았다. 보령시가 시민 설문으로 뽑은 ‘2026 보령시정 10대 뉴스’ 결과를 23일 내놨다.</p><p>설문은 11월 27일부터 12월 14일까지 18일 동안 시 누리집과 읍·면·동 행정복지센터에서 진행됐고 1,030명이 참여했다.</p><p>1위는 ‘통합본사는 충남으로, 충남의 최적지는 보령’이다. 시는 11월 18일 시의회와 함께 언론브리핑을 열고, 석탄발전 폐지의 충격을 가장 먼저 겪은 에너지 도시로서 발전공기업 통합본사 유치에 나서겠다고 밝힌 바 있다.</p><p>2위는 10월 29일 문을 연 체류형 관광 거점 ‘보령워케이션 센터’ 개관이다. 3위는 국도대체우회도로 77호(남포~신흑)의 예비타당성조사 통과로, 국비 1,236억 원을 들여 남포면 읍내리에서 신흑동까지 7.1㎞를 잇는 사업이다.</p><p>공동 4위에는 피나클 어워즈 세계대회에서 금상 3개와 은상 1개를 받은 ‘보령머드축제’, 7년 연속 대한민국 대표브랜드 대상을 받은 ‘만세보령 삼광미골드’가 함께 올랐다.</p><p>6위는 대천해수욕장이다. 4년 연속 물놀이 인명사고 ‘제로’를 이어 가며 해양수산부 ‘2026년 우수해수욕장’에 전국 3곳 가운데 하나로 뽑혔다. 7위는 앞으로 4년 시정의 방향이 될 ‘민선9기 공약 74건 확정’이다.</p><p>8위는 희망 2026 나눔캠페인에서 11억 1,000만 원을 모아 ‘5년 연속 나눔실천 우수기관’에 선정된 소식, 9위는 보령시와 아주자동차대학교의 글로벌 교육과정 도입 협약, 10위는 청천저수지 일원에 근현대사 주제 미디어파크를 만드는 ‘보령 웰니스 파크(3지구) 민간개발 사업협약 체결’이다.</p><p>설문 기간 뒤인 16일에는 보령~대전 고속도로가 제3차 고속도로 건설계획에 반영돼 10대 뉴스 목록에는 들지 못했다. 자세한 설문 결과는 보령시 누리집에서 볼 수 있다.</p><p>엄승용 시장은 “시민이 뽑아 준 10대 뉴스 하나하나에 보령이 함께 걸어온 한 해가 담겨 있다”며 내년에도 시민이 체감하는 변화를 만들겠다고 말했다.</p><p>문의: 보령시 AI홍보실(041-930-3162)</p><p>출처: 보령시 보도자료(2026.12.23) 재구성 · 공공누리 제1유형</p><p>AI 활용 고지: 이 기사는 생성형 AI의 도움을 받아 작성했으며, 최종 책임은 대천투데이 발행인·편집인에게 있습니다.</p></article><section><h2>보령 관련 기사</h2><ul><li><a href="/a/20261226-year-end-donations/">라면 350박스·우유 1,000팩…보령 기업·단체 연말 나눔, 복지시설 24곳에 전달</a> <small>2026-12-26 · 보령</small></li><li><a href="/a/20261225-december-numbers/">숫자로 본 보령의 12월…1인가구 38.6%, 선수단 2만9천 명, 드론 518회 비행</a> <small>2026-12-25 · 보령</small></li><li><a href="/a/20261225-calendar-2027/">2027년 보령 달력 미리 보기…6대 메가이벤트, 정해진 것과 아직 모르는 것</a> <small>2026-12-25 · 보령</small></li><li><a href="/a/20261224-power-rate/">보령 공장 전기요금, 내년 4월부터 kWh당 11.5원 내린다…2028년부터는 12.5원</a> <small>2026-12-24 · 보령</small></li><li><a href="/a/20261223-hq-rally/">보령시민 300여 명 국회 앞으로…“발전공기업 통합본사는 충남에”</a> <small>2026-12-23 · 보령</small></li></ul></section><section><h2>최신 보령 뉴스</h2><ul><li><a href="/a/20261226-biennale-ai-video/">원산도 유채꽃밭·고대도 해안길을 AI로 미리…섬비엔날레, 개막 100일 앞두고 2분 홍보영상 공개</a> <small>2026-12-26 · 관광</small></li><li><a href="/a/20261225-winter-guide/">성탄 불빛부터 새해 첫 해까지…보령 겨울 나들이, 대천투데이가 한데 모았다</a> <small>2026-12-25 · 관광</small></li><li><a href="/a/20261225-opinion-mega-events/">[발행인 칼럼] 47개 사업보다 중요한 것…2027 메가이벤트, ‘시민 지갑’으로 성적표를 매기자</a> <small>2026-12-25 · 오피니언</small></li><li><a href="/a/20261225-opinion-kangchon/">[발행인 칼럼] 조회수 3,400만 회 ‘깡촌캉스2’ 보령편, 화면 속 길을 진짜 여행길로</a> <small>2026-12-25 · 오피니언</small></li><li><a href="/a/20261224-opinion-lodging-power/">[발행인 칼럼] 숙박도 ‘산업’이다…보령 관광업은 왜 전기요금 할인에서 빠졌나</a> <small>2026-12-24 · 오피니언</small></li><li><a href="/a/20261223-village-talent/">수리·조리·디지털 솜씨 있다면…보령시 ‘우리 마을 숨은 인재’ 모집</a> <small>2026-12-23 · 생활</small></li><li><a href="/a/20261223-opinion-top10-missing/">[발행인 칼럼] 시민이 뽑은 10대 뉴스, 거기 없는 것들</a> <small>2026-12-23 · 오피니언</small></li><li><a href="/a/20261222-sports-camps/">올해 선수·지도자 2만9천여 명 보령 찾았다…스포츠대회·전지훈련 경제효과 약 93억 원</a> <small>2026-12-22 · 보령</small></li></ul></section></main>
 <footer><div class="wrap">
   <div><div class="flogo">대천<i>투데이</i></div></div>
@@ -272,9 +277,9 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
     <p id="visits" style="margin-top:10px;display:none">오늘 방문 <b id="v-today">–</b> · 전체 방문 <b id="v-total">–</b></p>
   </div>
 </div></footer>
-<script src="data/articles.js?v=1798267158"></script>
-<script src="data/events.js?v=1798267158"></script>
-<script src="data/i18n.js?v=1798267158"></script>
+<script src="data/articles.js?v=1798267305"></script>
+<script src="data/events.js?v=1798267305"></script>
+<script src="data/i18n.js?v=1798267305"></script>
 <script>
 const SECTIONS=["전체","보령","관광","충남","스포츠","생활","의회","오피니언"];
 const A=(window.ARTICLES||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
