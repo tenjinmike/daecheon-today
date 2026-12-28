@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://daecheon.co.kr/</loc><lastmod>2026-12-28</lastmod><changefreq>daily</changefreq></url>
-<url><loc>https://daecheon.co.kr/s/boryeong/</loc><lastmod>2026-12-28</lastmod><changefreq>daily</changefreq></url>
-<url><loc>https://daecheon.co.kr/s/tour/</loc><lastmod>2026-12-28</lastmod><changefreq>daily</changefreq></url>
+<url><loc>https://daecheon.co.kr/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq></url>
+<url><loc>https://daecheon.co.kr/s/boryeong/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq></url>
+<url><loc>https://daecheon.co.kr/s/tour/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://daecheon.co.kr/s/chungnam/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq></url>
-<url><loc>https://daecheon.co.kr/s/sports/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq></url>
+<url><loc>https://daecheon.co.kr/s/sports/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://daecheon.co.kr/s/life/</loc><lastmod>2026-12-28</lastmod><changefreq>daily</changefreq></url>
 <url><loc>https://daecheon.co.kr/s/opinion/</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq></url>
+<url><loc>https://daecheon.co.kr/a/20261229-wonsando-road/</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://daecheon.co.kr/a/20261229-muchangpo-festival/</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://daecheon.co.kr/a/20261229-sports-night/</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://daecheon.co.kr/a/20261228-tourism-road/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://daecheon.co.kr/a/20261228-sunset-sunrise/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://daecheon.co.kr/a/20261228-street-lights/</loc><lastmod>2026-12-28</lastmod></url>
