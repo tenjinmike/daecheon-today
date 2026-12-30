@@ -273,9 +273,9 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;color:#fff;font-weight:600}
     <p id="visits" style="margin-top:10px;display:none">오늘 방문 <b id="v-today">–</b> · 전체 방문 <b id="v-total">–</b></p>
   </div>
 </div></footer>
-<script src="data/articles.js?v=1798635962"></script>
-<script src="data/events.js?v=1798635962"></script>
-<script src="data/i18n.js?v=1798635962"></script>
+<script src="data/articles.js?v=1798636311"></script>
+<script src="data/events.js?v=1798636311"></script>
+<script src="data/i18n.js?v=1798636311"></script>
 <script>
 const SECTIONS=["전체","보령","관광","충남","스포츠","생활","의회","오피니언"];
 const A=(window.ARTICLES||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
@@ -361,7 +361,7 @@ function view(id){
 function policy(){nav("");$("#app").innerHTML=`<div class="art"><article><header><h1>청소년보호정책</h1></header><div class="body"><p>대천투데이는 「청소년 보호법」 등 관련 법령에 따라 청소년유해정보를 게재하지 않으며, 유해정보가 발견되면 즉시 삭제 등 필요한 조치를 합니다.</p><p>유해정보로 인한 피해 상담·신고는 청소년보호책임자(임성민, admin@daecheon.co.kr)가 신속히 처리합니다. (시행일 2026년 12월 5일)</p></div></article>${side()}</div>`}
 function privacy(){nav("");document.title="개인정보처리방침 | 대천투데이";$("#app").innerHTML=`<div class="art"><article><header><h1>개인정보처리방침</h1></header><div class="body">${[
 "대천투데이는 「개인정보 보호법」에 따라 이용자의 개인정보를 다음과 같이 처리합니다. 이 사이트에는 회원가입이 없습니다.",
-"1. 처리하는 정보와 목적 — ① 제보·광고 문의·정정보도 청구 메일: 보내신 분이 적은 이름, 연락처, 이메일 주소와 내용을 답변과 처리에 씁니다. ② 방문 통계: Microsoft Clarity가 쿠키로 방문 페이지, 클릭·스크롤 등 이용 기록과 기기·브라우저 정보를 모으며, 사이트 개선에 씁니다. ③ 통계 도구 관리를 위해 Google 태그 관리자를 씁니다. ④ 하단의 방문 수는 날짜별 합계만 저장하고 방문자를 구분하는 정보는 저장하지 않습니다. 오늘 방문했는지, 화면 밝기와 언어 설정은 이용자의 브라우저에만 저장됩니다.",
+"1. 처리하는 정보와 목적 — ① 제보·광고 문의·정정보도 청구 메일: 보내신 분이 적은 이름, 연락처, 이메일 주소와 내용을 문의 답변과 요청 처리를 위해 이용합니다. ② 방문 통계: Microsoft Clarity가 쿠키로 방문 페이지, 클릭·스크롤 등 이용 기록과 기기·브라우저 정보를 수집하며, 이 정보는 사이트 개선을 위해 이용합니다. ③ 통계 도구 관리를 위해 Google 태그 관리자를 사용합니다. ④ 하단의 방문 수는 날짜별 합계만 저장하고 방문자를 구분하는 정보는 저장하지 않습니다. 오늘 방문했는지, 화면 밝기와 언어 설정은 이용자의 브라우저에만 저장됩니다.",
 "2. 보유 기간 — 메일은 처리 목적을 이루면 지체 없이 파기합니다. 다만 법령에 따라 보관해야 하는 경우 그 기간 동안 보관합니다. 방문 통계는 Microsoft의 보관 정책을 따릅니다.",
 "3. 제3자 제공 — 이용자의 동의나 법령에 근거한 경우가 아니면 개인정보를 제3자에게 제공하지 않습니다.",
 "4. 이용하는 외부 서비스 — Google(메일, 태그 관리자, 글꼴), Microsoft(Clarity 방문 통계), GitHub(사이트 운영), Supabase(방문 수 합계, 날씨), jsDelivr(글꼴). 이 서비스를 이용하는 과정에서 접속 정보가 국외 서버에서 처리될 수 있습니다.",
