@@ -29,9 +29,10 @@ shutil.rmtree("a", ignore_errors=True)
 for a in arts:
     url = f"{BASE}/a/{a['id']}/"
     desc = desc_of(a)
-    pub = a["date"] + "T09:00:00+09:00"
+    pub = a["date"]  # 실제 게시 시각을 기록하지 않으므로 날짜만 표시
+    mod = a.get("modified", pub)
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"][:110], "description": desc,
-          "datePublished": pub, "dateModified": pub, "inLanguage": "ko-KR", "articleSection": a["section"],
+          "datePublished": pub, "dateModified": mod, "inLanguage": "ko-KR", "articleSection": a["section"],
           "image": [img_url(a)], "isAccessibleForFree": True,
           "author": {"@type": "Organization" if "편집국" in a.get("byline", "") else "Person", "name": a.get("byline", "대천투데이")},
           "publisher": {"@type": "NewsMediaOrganization", "name": "대천투데이", "url": BASE + "/", "logo": {"@type": "ImageObject", "url": DEFAULT_IMG}},
@@ -52,7 +53,7 @@ for a in arts:
     latest = [x for x in others if x not in same][:8]
     pre = (sec_nav + f'<article><p><a href="/">대천투데이</a> › <a href="/s/{SLUG[a["section"]]}/">{e(a["section"])}</a></p><h1>{e(a["title"])}</h1><p>{e(a.get("subtitle",""))}</p>'
            f'<p><time datetime="{pub}">{a["date"]}</time> · {e(a.get("byline",""))}</p>' + img
-           + "".join(f"<p>{e(p)}</p>" for p in a["body"]) + "".join(f'<figure><img src="/{p["src"]}" alt="{e(p.get("caption",""))}" loading="lazy"><figcaption>{e(p.get("caption",""))}</figcaption></figure>' for p in a.get("photos", [])) + (f"<p>출처: {e(a['source'])}</p>" if a.get("source") else "") + note + "</article>"
+           + "".join(f"<p>{e(p)}</p>" for p in a["body"]) + "".join(f'<figure><img src="/{p["src"]}" alt="{e(p.get("caption",""))}" loading="lazy"><figcaption>{e(p.get("caption",""))}</figcaption></figure>' for p in a.get("photos", [])) + (f"<p>{e(a['correction'])}</p>" if a.get("correction") else "") + (f"<p>출처: {e(a['source'])}</p>" if a.get("source") else "") + note + "</article>"
            + (f'<section><h2>{e(a["section"])} 관련 기사</h2>{links(same)}</section>' if same else "")
            + f'<section><h2>최신 보령 뉴스</h2>{links(latest)}</section>')
     page = re.sub(r"<title>.*?</title>\s*<meta name=\"description\"[^>]*>\s*<meta property=\"og:site_name\"[^>]*>\s*<meta property=\"og:title\"[^>]*>\s*<meta property=\"og:type\"[^>]*>", lambda m: head + '\n<meta property="og:site_name" content="대천투데이">', art_tpl, count=1, flags=re.S)
@@ -94,13 +95,13 @@ open("404.html", "w", encoding="utf-8").write(re.sub(r"<!--home-meta-->.*?<!--/h
 latest_date = arts[0]["date"] if arts else ""
 urls = ([f"<url><loc>{BASE}/</loc><lastmod>{latest_date}</lastmod><changefreq>daily</changefreq></url>"]
         + [f"<url><loc>{BASE}/s/{SLUG[s]}/</loc><lastmod>{next(a['date'] for a in arts if a['section'] == s)}</lastmod><changefreq>daily</changefreq></url>" for s in secs]
-        + [f"<url><loc>{BASE}/a/{a['id']}/</loc><lastmod>{a['date']}</lastmod></url>" for a in arts])
+        + [f"<url><loc>{BASE}/a/{a['id']}/</loc><lastmod>{a.get('modified', a['date'])}</lastmod></url>" for a in arts])
 if latest_date:
     cut = (datetime.fromisoformat(latest_date) - timedelta(days=2)).date().isoformat()
     news = [a for a in arts if a["date"] >= cut]
     open("news-sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
         + "\n".join(f'<url><loc>{BASE}/a/{a["id"]}/</loc><news:news><news:publication><news:name>대천투데이</news:name><news:language>ko</news:language></news:publication>'
-                    f'<news:publication_date>{a["date"]}T09:00:00+09:00</news:publication_date><news:title>{e(a["title"])}</news:title></news:news></url>' for a in news)
+                    f'<news:publication_date>{a["date"]}</news:publication_date><news:title>{e(a["title"])}</news:title></news:news></url>' for a in news)
         + "\n</urlset>\n")
 open("sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
 
