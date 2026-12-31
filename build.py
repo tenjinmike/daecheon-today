@@ -112,5 +112,12 @@ items = "".join(f'<item><title>{e(a["title"])}</title><link>{BASE}/a/{a["id"]}/<
 open("rss.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>대천투데이 | 보령 뉴스</title>'
     f'<link>{BASE}/</link><description>충남 보령 지역 인터넷신문 대천투데이</description><language>ko</language>'
     f'<lastBuildDate>{rfc822(latest_date) if latest_date else ""}</lastBuildDate>\n{items}</channel></rss>\n')
-open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/news-sitemap.xml\n")
+# AI 학습·수집 봇 차단 (사용자 결정 2026-12-31). 구글·네이버·다음·빙 검색 봇은 허용.
+AI_BOTS = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai",
+           "Google-Extended", "Applebot-Extended", "CCBot", "Bytespider", "PerplexityBot", "Perplexity-User",
+           "meta-externalagent", "meta-externalfetcher", "FacebookBot", "Amazonbot", "cohere-ai", "cohere-training-data-crawler",
+           "Diffbot", "YouBot", "Timpibot", "omgili", "omgilibot", "ImagesiftBot", "AI2Bot", "Ai2Bot-Dolma",
+           "DeepSeekBot", "PanguBot", "Kangaroo Bot", "MistralAI-User", "DuckAssistBot", "Webzio-Extended"]
+open("robots.txt", "w").write("".join(f"User-agent: {b}\n" for b in AI_BOTS) + "Disallow: /\n\n"
+    f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/news-sitemap.xml\n")
 print("built", len(arts), "pages")
